@@ -1,0 +1,3344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Edu — Образовательная платформа по комплектации ПК</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --primary-ultra: #eff6ff;
+            --secondary: #0f172a;
+            --accent: #06b6d4;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --bg: #ffffff;
+            --bg-alt: #f8fafc;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--bg);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 0 2rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 140px 2rem 100px;
+            background: linear-gradient(135deg, var(--secondary) 0%, #1e3a5f 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(37,99,235,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            max-width: 700px;
+        }
+
+        .hero h1 span { color: var(--accent); }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.8);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px rgba(37,99,235,0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37,99,235,0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+
+        /* Sections */
+        section { padding: 80px 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Stats */
+        .stats { background: var(--bg-alt); }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label { color: var(--text-light); font-size: 0.95rem; }
+
+        /* Components */
+        .components { background: white; }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .component-card {
+            background: var(--bg-alt);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .component-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+
+        .component-card:hover {
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transform: translateY(-3px);
+        }
+
+        .component-card:hover::before { transform: scaleY(1); }
+
+        .component-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .component-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--secondary);
+        }
+
+        .component-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Survey */
+        .survey { background: linear-gradient(135deg, var(--bg-alt) 0%, #eef2ff 100%); }
+
+        .survey-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .survey-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .survey-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            text-align: center;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .chart {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .chart-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .chart-center .percent { font-size: 2rem; font-weight: 800; color: var(--primary); }
+        .chart-center .label { font-size: 0.8rem; color: var(--text-light); }
+
+        .legend { display: flex; flex-direction: column; gap: 0.5rem; }
+        .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+        .legend-dot { width: 12px; height: 12px; border-radius: 3px; }
+
+        .survey-comparison {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .comparison-header { text-align: center; margin-bottom: 2rem; }
+        .comparison-header h3 { font-size: 1.5rem; color: var(--secondary); margin-bottom: 0.5rem; }
+
+        .bar-chart { display: flex; flex-direction: column; gap: 1.5rem; }
+        .bar-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .bar-label { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.95rem; }
+        .bar-track { height: 32px; background: var(--bg-alt); border-radius: 8px; overflow: hidden; position: relative; }
+        .bar-fill { height: 100%; border-radius: 8px; display: flex; align-items: center; justify-content: flex-end; padding-right: 0.75rem; color: white; font-weight: 700; font-size: 0.9rem; transition: width 1.5s ease-out; }
+        .bar-before { background: linear-gradient(90deg, #94a3b8, #64748b); }
+        .bar-after { background: linear-gradient(90deg, var(--primary), var(--primary-dark)); }
+
+        /* Features */
+        .features { background: white; }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 16px;
+            transition: background 0.3s;
+        }
+
+        .feature-item:hover { background: var(--bg-alt); }
+
+        .feature-number {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .feature-content h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--secondary); }
+        .feature-content p { color: var(--text-light); font-size: 0.95rem; }
+
+        /* About */
+        .about { background: var(--secondary); color: white; }
+        .about .section-header h2 { color: white; }
+        .about .section-header p { color: rgba(255,255,255,0.7); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .about-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .about-card h3 { font-size: 1.1rem; margin-bottom: 1rem; color: var(--accent); }
+        .about-card p, .about-card li { color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.7; }
+        .about-card ul { list-style: none; padding: 0; }
+        .about-card li { padding: 0.25rem 0; padding-left: 1.5rem; position: relative; }
+        .about-card li::before { content: '✓'; position: absolute; left: 0; color: var(--success); font-weight: 700; }
+
+        /* ========== УЧЕБНИК ========== */
+        .textbook { background: linear-gradient(180deg, var(--bg-alt) 0%, white 100%); }
+
+        .textbook-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .textbook-sidebar {
+            position: sticky;
+            top: 84px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+        }
+
+        .sidebar-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .sidebar-nav { list-style: none; }
+        .sidebar-nav li { margin-bottom: 0.25rem; }
+
+        .sidebar-nav a {
+            display: block;
+            padding: 0.6rem 0.75rem;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .sidebar-nav a:hover { background: var(--primary-ultra); color: var(--primary); }
+        .sidebar-nav a.active { background: var(--primary-light); color: var(--primary-dark); font-weight: 600; }
+
+        .sidebar-nav .nav-section {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+            padding: 1rem 0.75rem 0.5rem;
+            font-weight: 700;
+        }
+
+        .textbook-content {
+            background: white;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            padding: 3rem;
+        }
+
+        .chapter { display: none; }
+        .chapter.active { display: block; animation: fadeIn 0.4s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chapter h3 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .chapter .chapter-subtitle {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .chapter h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 2rem 0 1rem;
+        }
+
+        .chapter h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        .chapter p {
+            margin-bottom: 1rem;
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .chapter ul, .chapter ol { margin: 1rem 0 1.5rem 1.5rem; }
+        .chapter li { margin-bottom: 0.5rem; line-height: 1.7; }
+        .chapter strong { color: var(--primary-dark); }
+
+        .info-box {
+            background: var(--primary-ultra);
+            border-left: 4px solid var(--primary);
+            padding: 1.25rem 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1.5rem 0;
+        }
+
+        .info-box.warning { background: #fffbeb; border-left-color: var(--warning); }
+        .info-box.danger { background: #fef2f2; border-left-color: var(--danger); }
+        .info-box.success { background: #ecfdf5; border-left-color: var(--success); }
+
+        .info-box-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .compatibility-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .compatibility-table th {
+            background: var(--secondary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .compatibility-table td {
+            padding: 0.875rem 1rem;
+            border-bottom: 1px solid var(--border);
+            background: white;
+        }
+
+        .compatibility-table tr:hover td { background: var(--bg-alt); }
+        .compatibility-table tr:last-child td { border-bottom: none; }
+
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .tag-intel { background: #dbeafe; color: #1e40af; }
+        .tag-amd { background: #fef3c7; color: #92400e; }
+        .tag-recommended { background: #d1fae5; color: #065f46; }
+        .tag-budget { background: #fce7f3; color: #9d174d; }
+
+        .step-list {
+            counter-reset: step;
+            list-style: none;
+            margin-left: 0 !important;
+        }
+
+        .step-list li {
+            position: relative;
+            padding-left: 3.5rem;
+            margin-bottom: 1.5rem;
+            min-height: 2.5rem;
+        }
+
+        .step-list li::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2.5rem;
+            height: 2.5rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .spec-card {
+            background: var(--bg-alt);
+            padding: 1.25rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .spec-card .spec-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .spec-card .spec-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .build-config {
+            background: var(--code-bg);
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .build-config .config-header {
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .build-config .config-line { display: flex; justify-content: space-between; }
+        .build-config .config-line span:first-child { color: #94a3b8; }
+        .build-config .config-line span:last-child { color: #fff; font-weight: 600; }
+
+        .build-config .config-total {
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0f1a;
+            color: rgba(255,255,255,0.6);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content { max-width: 1200px; margin: 0 auto; }
+        .footer-logo { font-weight: 800; font-size: 1.5rem; color: white; margin-bottom: 1rem; }
+        .footer-info { font-size: 0.9rem; line-height: 1.8; margin-bottom: 1.5rem; }
+        .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+        .footer-links a:hover { color: white; }
+        .copyright { font-size: 0.85rem; color: rgba(255,255,255,0.4); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; margin-top: 1.5rem; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .textbook-layout { grid-template-columns: 1fr; }
+            .textbook-sidebar { position: relative; top: 0; max-height: none; margin-bottom: 2rem; }
+            .textbook-content { padding: 1.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-links.mobile-open {
+                display: flex;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem 2rem;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                gap: 0.5rem;
+                border-bottom: 1px solid var(--border);
+                z-index: 999;
+            }
+            .nav-links.mobile-open li { width: 100%; }
+            .nav-links.mobile-open a {
+                display: block;
+                padding: 0.75rem 0;
+                border-bottom: 1px solid var(--border);
+            }
+            .nav-links.mobile-open li:last-child a { border-bottom: none; }
+            .mobile-menu-btn { display: block; }
+            .hero { padding: 120px 1.5rem 60px; }
+            section { padding: 60px 1.5rem; }
+            .hero-buttons { flex-direction: column; }
+            .btn { width: 100%; justify-content: center; }
+            .features-grid { grid-template-columns: 1fr; }
+            .compatibility-table { font-size: 0.8rem; }
+            .compatibility-table th, .compatibility-table td { padding: 0.5rem; }
+        }
+
+
+        /* Components Database */
+        .components-db { background: var(--bg-alt); }
+
+        .db-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .db-tab {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .db-tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .db-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+        }
+
+        .db-search {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .db-search input {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.875rem 1.25rem;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: white;
+            transition: border-color 0.2s;
+        }
+
+        .db-search input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .db-filters select {
+            padding: 0.875rem 1.25rem;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: white;
+            cursor: pointer;
+            min-width: 160px;
+        }
+
+        .db-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .db-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .db-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .db-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+
+        .db-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .db-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            gap: 0.75rem;
+        }
+
+        .db-card-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--secondary);
+            line-height: 1.3;
+        }
+
+        .db-card-brand {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            white-space: nowrap;
+        }
+
+        .db-card-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .db-card-spec {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .db-card-spec-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .db-card-spec-value {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .db-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .db-card-price {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .db-card-price span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .db-count {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .db-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-light);
+        }
+
+        .db-empty svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 768px) {
+            .db-tabs { gap: 0.35rem; }
+            .db-tab { padding: 0.6rem 0.9rem; font-size: 0.8rem; }
+            .db-grid { grid-template-columns: 1fr; }
+            .db-search { flex-direction: column; }
+            .db-search input, .db-filters select { width: 100%; }
+        }
+
+
+        /* Configurator */
+        .configurator { background: linear-gradient(180deg, white 0%, var(--bg-alt) 100%); }
+
+        .config-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .config-selection {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .config-step {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .config-step:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .config-step-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            background: white;
+            transition: background 0.2s;
+            border-bottom: 1px solid transparent;
+        }
+
+        .config-step-header:hover {
+            background: var(--bg-alt);
+        }
+
+        .config-step.open .config-step-header {
+            border-bottom-color: var(--border);
+        }
+
+        .config-step-num {
+            width: 36px;
+            height: 36px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .config-step.selected .config-step-num {
+            background: var(--success);
+            color: white;
+        }
+
+        .config-step-info { flex: 1; }
+        .config-step-info h4 { font-size: 1rem; margin-bottom: 0.15rem; color: var(--secondary); }
+        .config-step-desc { font-size: 0.8rem; color: var(--text-light); margin: 0; }
+
+        .config-step-status {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-light);
+            padding: 0.35rem 0.75rem;
+            background: var(--bg-alt);
+            border-radius: 50px;
+            white-space: nowrap;
+        }
+
+        .config-step.selected .config-step-status {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .config-step-body {
+            display: none;
+            padding: 1.25rem 1.5rem;
+        }
+
+        .config-step.open .config-step-body {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .config-filters {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .config-filters select {
+            padding: 0.6rem 0.875rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            background: white;
+            cursor: pointer;
+            min-width: 140px;
+        }
+
+        .config-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.75rem;
+            max-height: 320px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .config-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .config-item:hover {
+            border-color: var(--primary);
+            background: var(--primary-ultra);
+        }
+
+        .config-item.selected {
+            border-color: var(--primary);
+            background: var(--primary-ultra);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .config-item.disabled {
+            opacity: 0.4;
+            pointer-events: none;
+            background: var(--bg-alt);
+        }
+
+        .config-item-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .config-item.selected .config-item-radio {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .config-item.selected .config-item-radio::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .config-item-info { flex: 1; min-width: 0; }
+        .config-item-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .config-item-specs {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 0.15rem;
+        }
+
+        .config-item-price {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .config-item-price span {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        /* Summary */
+        .config-summary {
+            position: sticky;
+            top: 84px;
+        }
+
+        .config-summary-inner {
+            background: white;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .config-summary-inner h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1.25rem;
+            color: var(--secondary);
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .config-build-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .config-build-empty {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .config-build-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--bg-alt);
+            border-radius: 10px;
+            font-size: 0.85rem;
+        }
+
+        .config-build-item-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .config-build-item-info { flex: 1; min-width: 0; }
+        .config-build-item-name {
+            font-weight: 600;
+            color: var(--secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .config-build-item-spec {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .config-build-item-price {
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .config-build-item-remove {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 6px;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+        .config-build-item-remove:hover { background: #fef2f2; }
+
+        .config-warnings {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .config-warning {
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .config-warning.error {
+            background: #fef2f2;
+            color: #991b1b;
+            border-left: 3px solid var(--danger);
+        }
+
+        .config-warning.warn {
+            background: #fffbeb;
+            color: #92400e;
+            border-left: 3px solid var(--warning);
+        }
+
+        .config-warning.success {
+            background: #ecfdf5;
+            color: #065f46;
+            border-left: 3px solid var(--success);
+        }
+
+        .config-total {
+            padding-top: 1rem;
+            border-top: 2px solid var(--border);
+            margin-bottom: 1rem;
+        }
+
+        .config-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .config-total-price {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .config-total-note {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+
+        .config-actions { margin-bottom: 1rem; }
+
+        .config-power-info {
+            padding: 0.875rem;
+            background: var(--bg-alt);
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        .config-power-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin: 0.5rem 0;
+            overflow: hidden;
+        }
+
+        .config-power-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease, background 0.3s;
+        }
+
+        .config-power-bar-fill.safe { background: var(--success); }
+        .config-power-bar-fill.warn { background: var(--warning); }
+        .config-power-bar-fill.danger { background: var(--danger); }
+
+        .config-power-text {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+
+        @media (max-width: 1100px) {
+            .config-layout {
+                grid-template-columns: 1fr;
+            }
+            .config-summary {
+                position: relative;
+                top: 0;
+                order: -1;
+            }
+            .config-summary-inner {
+                position: sticky;
+                top: 70px;
+                z-index: 100;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .config-items { grid-template-columns: 1fr; }
+            .config-step-header { padding: 1rem; gap: 0.75rem; }
+            .config-step-num { width: 30px; height: 30px; font-size: 0.85rem; }
+            .config-step-info h4 { font-size: 0.9rem; }
+            .config-step-desc { display: none; }
+            .config-filters select { min-width: 120px; font-size: 0.8rem; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-alt); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-dark); }
+
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="32" height="32">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                    <line x1="8" y1="21" x2="16" y2="21"/>
+                    <line x1="12" y1="17" x2="12" y2="21"/>
+                </svg>
+                PC Edu
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about-platform">О платформе</a></li>
+                <li><a href="#textbook">Учебник</a></li>
+                <li><a href="#components">Комплектующие</a></li>
+                <li><a href="#configurator">Конфигуратор</a></li>
+                <li><a href="#database">База данных</a></li>
+                <li><a href="#features">Возможности</a></li>
+                <li><a href="#about">О проекте</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-badge">Индивидуальный проект по информатике</div>
+            <h1 class="animate">
+                Образовательная онлайн-платформа по <span>комплектации ПК</span>
+            </h1>
+            <p class="animate delay-1">
+                Научись собирать компьютер самостоятельно. Пойми, как работают комплектующие, 
+                и выбирай совместимые компоненты без помощи специалистов.
+            </p>
+            <div class="hero-buttons animate delay-2">
+                <a href="#configurator" class="btn btn-primary">
+                    Собрать ПК
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="#textbook" class="btn btn-secondary">
+                    Открыть учебник
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats" id="about-platform">
+        <div class="container">
+            <div class="section-header">
+                <h2>Почему это важно?</h2>
+                <p>Результаты исследования показывают острую необходимость в компьютерной грамотности</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card animate">
+                    <div class="stat-number">68%</div>
+                    <div class="stat-label">испытывают затруднения при выборе комплектующих</div>
+                </div>
+                <div class="stat-card animate delay-1">
+                    <div class="stat-number">54%</div>
+                    <div class="stat-label">не уверены в совместимости компонентов</div>
+                </div>
+                <div class="stat-card animate delay-2">
+                    <div class="stat-number">+26%</div>
+                    <div class="stat-label">рост компьютерной грамотности после использования платформы</div>
+                </div>
+                <div class="stat-card animate delay-3">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">моделей комплектующих в базе данных</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Textbook Section -->
+    <section class="textbook" id="textbook">
+        <div class="container">
+            <div class="section-header">
+                <h2>Учебник по сборке ПК</h2>
+                <p>Полное руководство от выбора комплектующих до первого запуска системы</p>
+            </div>
+            <div class="textbook-layout">
+                <!-- Sidebar -->
+                <aside class="textbook-sidebar">
+                    <div class="sidebar-title">Содержание</div>
+                    <ul class="sidebar-nav">
+                        <li><span class="nav-section">Раздел I. Основы</span></li>
+                        <li><a href="#" class="active" data-chapter="ch1">1. Что такое ПК</a></li>
+                        <li><a href="#" data-chapter="ch2">2. Области применения</a></li>
+                        <li><span class="nav-section">Раздел II. Комплектующие</span></li>
+                        <li><a href="#" data-chapter="ch3">3. Процессор (CPU)</a></li>
+                        <li><a href="#" data-chapter="ch4">4. Материнская плата</a></li>
+                        <li><a href="#" data-chapter="ch5">5. Оперативная память</a></li>
+                        <li><a href="#" data-chapter="ch6">6. Видеокарта (GPU)</a></li>
+                        <li><a href="#" data-chapter="ch7">7. Накопители</a></li>
+                        <li><a href="#" data-chapter="ch8">8. Блок питания</a></li>
+                        <li><a href="#" data-chapter="ch9">9. Система охлаждения</a></li>
+                        <li><a href="#" data-chapter="ch10">10. Корпус</a></li>
+                        <li><span class="nav-section">Раздел III. Сборка</span></li>
+                        <li><a href="#" data-chapter="ch11">11. Подготовка</a></li>
+                        <li><a href="#" data-chapter="ch12">12. Совместимость</a></li>
+                        <li><a href="#" data-chapter="ch13">13. Пошаговая сборка</a></li>
+                        <li><a href="#" data-chapter="ch14">14. Первый запуск</a></li>
+                        <li><a href="#" data-chapter="ch15">15. Примеры сборок</a></li>
+                    </ul>
+                </aside>
+
+                <!-- Content -->
+                <div class="textbook-content">
+                    <!-- Chapter 1: What is PC -->
+                    <div class="chapter active" id="ch1">
+                        <h3>Глава 1. Что такое персональный компьютер</h3>
+                        <div class="chapter-subtitle">Определение, история и основные компоненты</div>
+
+                        <p><strong>Персональный компьютер (ПК)</strong> — это однопользовательская электронно-вычислительная машина, предназначенная для использования одним человеком. ПК имеет эксплуатационные характеристики бытового прибора и универсальные функциональные возможности.</p>
+
+                        <p>Изначально компьютер был создан как вычислительная машина, но сегодня ПК используется как средство доступа в информационные сети, платформа для мультимедиа и компьютерных игр, а также персональная рабочая станция.</p>
+
+                        <div class="info-box">
+                            <div class="info-box-title">💡 Ключевой факт</div>
+                            <p>Если в 1980-х годах ПК представлял собой относительно простое устройство с ограниченными возможностями, то современные компьютеры обладают производительностью, недостижимой даже для суперкомпьютеров прошлого века.</p>
+                        </div>
+
+                        <h4>Основные компоненты ПК</h4>
+                        <p>Современный персональный компьютер представляет собой сложный комплекс взаимосвязанных электронных и механических компонентов:</p>
+                        <ul>
+                            <li><strong>Центральный процессор (CPU)</strong> — «мозг» компьютера, выполняет все вычисления</li>
+                            <li><strong>Материнская плата</strong> — связующее звено, соединяющее все компоненты</li>
+                            <li><strong>Оперативная память (RAM)</strong> — временное хранилище данных для текущих задач</li>
+                            <li><strong>Видеокарта (GPU)</strong> — обработка графики и вывод изображения на монитор</li>
+                            <li><strong>Накопители</strong> — постоянное хранение данных (SSD, HDD)</li>
+                            <li><strong>Блок питания</strong> — преобразует электроэнергию для всех компонентов</li>
+                            <li><strong>Система охлаждения</strong> — отводит тепло от нагревающихся элементов</li>
+                            <li><strong>Корпус</strong> — защищает компоненты и обеспечивает циркуляцию воздуха</li>
+                        </ul>
+
+                        <h4>Типы ПК</h4>
+                        <table class="compatibility-table">
+                            <tr><th>Тип</th><th>Описание</th><th>Особенности</th></tr>
+                            <tr><td><strong>Стационарный (Desktop)</strong></td><td>Настольный компьютер в корпусе</td><td>Высокая производительность, легко апгрейдить</td></tr>
+                            <tr><td><strong>Ноутбук</strong></td><td>Портативный компьютер</td><td>Компактность, автономность, сложнее ремонтировать</td></tr>
+                            <tr><td><strong>Моноблок</strong></td><td>Монитор со встроенным системным блоком</td><td>Минимализм, экономия места, ограниченный апгрейд</td></tr>
+                            <tr><td><strong>Мини-ПК</strong></td><td>Ультракомпактный компьютер</td><td>Минимальный размер, низкое энергопотребление</td></tr>
+                        </table>
+                    </div>
+
+                    <!-- Chapter 2: Application Areas -->
+                    <div class="chapter" id="ch2">
+                        <h3>Глава 2. Области применения ПК</h3>
+                        <div class="chapter-subtitle">Где и как используются персональные компьютеры в современном мире</div>
+
+                        <p>Персональный компьютер стал универсальным инструментом, без которого невозможно представить современное общество. Понимание принципов его работы и устройства является необходимым навыком для каждого гражданина информационного общества.</p>
+
+                        <h4>1. Образование</h4>
+                        <p>Компьютеры используются для проведения онлайн-занятий, онлайн-экзаменов, поиска электронных книг и онлайн-обучения. Они способствуют более широкому использованию аудиовизуальных средств в сфере образования.</p>
+
+                        <h4>2. Медицина</h4>
+                        <p>Компьютеры используются в больницах для ведения баз данных о пациентах, их диагнозах, мониторинга состояния пациентов в режиме реального времени. Хирурги используют роботизированные хирургические устройства для проведения сложных операций.</p>
+
+                        <h4>3. Бизнес и банковское дело</h4>
+                        <p>В банковской сфере компьютеры используются для хранения данных о клиентах и проведения транзакций. Благодаря широкому использованию компьютеров банки значительно сократили количество ошибок, связанных с человеческим фактором.</p>
+
+                        <h4>4. Наука и инженерия</h4>
+                        <p>Высокопроизводительные компьютеры используются для стимулирования динамических процессов в науке и технике. Суперкомпьютеры находят широкое применение в сфере исследований и разработок.</p>
+
+                        <h4>5. Развлечения</h4>
+                        <p>Компьютеры помогают смотреть фильмы онлайн, играть в онлайн-игры, прослушивать музыку. Доступны фоторедакторы с потрясающими функциями.</p>
+
+                        <h4>6. Промышленность</h4>
+                        <p>Компьютеры используются для управления товарными запасами, проектирования, создания виртуальных образцов продукции, дизайна интерьеров, видеоконференций.</p>
+
+                        <div class="info-box success">
+                            <div class="info-box-title">✅ Вывод</div>
+                            <p>Персональный компьютер проник практически во все сферы человеческой деятельности, став незаменимым инструментом работы, учёбы и развлечений. Понимание принципов его работы — необходимый навык для каждого.</p>
+                        </div>
+                    </div>
+
+                    <!-- Chapter 3: CPU -->
+                    <div class="chapter" id="ch3">
+                        <h3>Глава 3. Процессор (CPU)</h3>
+                        <div class="chapter-subtitle">Главный вычислительный центр компьютера</div>
+
+                        <p><strong>Процессор</strong> — это главный вычислительный центр компьютера, его «мозг». Он обрабатывает все операции и команды, которые отправляет пользователь: нажатие клавиши, щелчки мыши или запуск приложения — всё это инструкции для процессора.</p>
+
+                        <h4>Основные характеристики</h4>
+                        <div class="spec-grid">
+                            <div class="spec-card">
+                                <div class="spec-label">Тактовая частота</div>
+                                <div class="spec-value">ГГц / МГц</div>
+                            </div>
+                            <div class="spec-card">
+                                <div class="spec-label">Количество ядер</div>
+                                <div class="spec-value">4–24+ ядер</div>
+                            </div>
+                            <div class="spec-card">
+                                <div class="spec-label">Количество потоков</div>
+                                <div class="spec-value">8–48+ потоков</div>
+                            </div>
+                            <div class="spec-card">
+                                <div class="spec-label">Кэш-память</div>
+                                <div class="spec-value">L1, L2, L3</div>
+                            </div>
+                            <div class="spec-card">
+                                <div class="spec-label">TDP (тепловыделение)</div>
+                                <div class="spec-value">35–250 Вт</div>
+                            </div>
+                            <div class="spec-card">
+                                <div class="spec-label">Сокет</div>
+                                <div class="spec-value">LGA / AM</div>
+                            </div>
+                        </div>
+
+                        <h4>Производители процессоров</h4>
+                        <p>На рынке настольных ПК доминируют две компании:</p>
+
+                        <table class="compatibility-table">
+                            <tr><th>Параметр</th><th>Intel</th><th>AMD</th></tr>
+                            <tr><td><strong>Сильные стороны</strong></td><td>Высокая тактовая частота, оптимизация под однопоточные задачи, игры</td><td>Больше ядер и потоков, доступная цена, многозадачность</td></tr>
+                            <tr><td><strong>Топовые линейки</strong></td><td>Core i9, Core i7 (13–14 поколение)</td><td>Ryzen 9, Ryzen 7 (7000 серия)</td></tr>
+                            <tr><td><strong>Текущие сокеты</strong></td><td>LGA 1700 (12–14 поколение)</td><td>AM5 (Ryzen 7000), AM4 (старые Ryzen)</td></tr>
+                            <tr><td><strong>Лучше для</strong></td><td>Игры, задачи с высокой частотой</td><td>Рендеринг, стриминг, рабочие станции</td></tr>
+                        </table>
+
+                        <h4>Сокеты — ключ к совместимости</h4>
+                        <p><strong>Сокет</strong> — это физический разъём на материнской плате, через который процессор подключается к плате. <strong>Самое важное правило:</strong> сокет процессора и материнской платы должен совпадать!</p>
+
+                        <div class="info-box warning">
+                            <div class="info-box-title">⚠️ Важно!</div>
+                            <p>Даже если сокеты выглядят похоже (например, LGA 1151 v1 и v2), они могут быть несовместимы. Всегда проверяйте совместимость на сайте производителя материнской платы.</p>
+                        </div>
+
+                        <h4>Как выбрать процессор</h4>
+                        <ul>
+                            <li><strong>Для офиса и учёбы:</strong> Intel Core i3 / AMD Ryzen 3, 4 ядра, 8 потоков</li>
+                            <li><strong>Для игр:</strong> Intel Core i5 / AMD Ryzen 5, 6 ядер, 12 потоков</li>
+                            <li><strong>Для профессиональной работы:</strong> Intel Core i7/i9 / AMD Ryzen 7/9, 8+ ядер</li>
+                            <li><strong>Для стриминга и рендеринга:</strong> AMD Ryzen 9 / Intel Core i9, 12+ ядер</li>
+                        </ul>
+
+                        <h4>Частота vs Ядра</h4>
+                        <p>Фактическая скорость компьютера зависит не только от процессора, но и от производительности других элементов. Современные процессоры имеют многоядерную архитектуру, что позволяет выполнять несколько задач одновременно.</p>
+                        <p><strong>Тактовая частота</strong> (ГГц) — скорость выполнения одной операции. <strong>Количество ядер</strong> — сколько операций можно выполнять параллельно. Для игр важна частота, для рендеринга — количество ядер.</p>
+                    </div>
+
+                    <!-- Chapter 4: Motherboard -->
+                    <div class="chapter" id="ch4">
+                        <h3>Глава 4. Материнская плата</h3>
+                        <div class="chapter-subtitle">Ключевой связующий хаб внутри компьютера</div>
+
+                        <p><strong>Материнская плата</strong> — это ключевой связующий хаб внутри компьютера, который напрямую подключается ко всем рабочим компонентам и обеспечивает связь между ними. Этот элемент выглядит как тонкая пластина со множеством разъёмов, микросхем и «дорожек».</p>
+
+                        <h4>Форм-факторы</h4>
+                        <table class="compatibility-table">
+                            <tr><th>Форм-фактор</th><th>Размеры</th><th>Особенности</th><th>Для кого</th></tr>
+                            <tr><td><strong>ATX</strong></td><td>305×244 мм</td><td>Максимум слотов расширения, 4+ слота RAM</td><td>Большинство пользователей, игровые ПК</td></tr>
+                            <tr><td><strong>Micro-ATX</strong></td><td>244×244 мм</td><td>Компактнее, 2–4 слота RAM, меньше PCIe</td><td>Компактные сборки, бюджетные системы</td></tr>
+                            <tr><td><strong>Mini-ITX</strong></td><td>170×170 мм</td><td>1 слот PCIe, 2 слота RAM, минимальный размер</td><td>Медиацентры, компактные ПК</td></tr>
+                            <tr><td><strong>E-ATX</strong></td><td>305×330 мм</td><td>Максимум возможностей, 8+ слотов RAM</td><td>Рабочие станции, энтузиасты</td></tr>
+                        </table>
+
+                        <h4>Чипсет — мозг материнской платы</h4>
+                        <p><strong>Чипсет</strong> — это набор системной логики, который определяет возможности платы:</p>
+                        <ul>
+                            <li>Поддерживаемые процессоры и сокеты</li>
+                            <li>Тип и максимальный объём оперативной памяти</li>
+                            <li>Количество слотов PCIe и их версия</li>
+                            <li>Количество портов USB и их скорость</li>
+                            <li>Наличие встроенных Wi-Fi, Bluetooth</li>
+                            <li>Возможности разгона (overclocking)</li>
+                        </ul>
+
+                        <div class="info-box">
+                            <div class="info-box-title">💡 Совет</div>
+                            <p>Для процессоров Intel 12–14 поколения выбирайте чипсеты Z790 (для разгона), B760 (оптимально), H610 (бюджет). Для AMD Ryzen 7000 — X670E (топ), B650E (оптимально), A620 (бюджет).</p>
+                        </div>
+
+                        <h4>Что проверять при выборе</h4>
+                        <ol>
+                            <li><strong>Сокет</strong> — должен совпадать с процессором</li>
+                            <li><strong>Чипсет</strong> — определяет функциональность</li>
+                            <li><strong>Форм-фактор</strong> — должен помещаться в корпус</li>
+                            <li><strong>Слоты RAM</strong> — количество и поддерживаемый тип (DDR4/DDR5)</li>
+                            <li><strong>Слоты PCIe</strong> — для видеокарты и других плат расширения</li>
+                            <li><strong>Разъёмы хранения</strong> — SATA и M.2 для SSD</li>
+                            <li><strong>USB-порты</strong> — количество и типы (USB 2.0/3.0/3.1/Type-C)</li>
+                            <li><strong>Встроенные сетевые возможности</strong> — LAN, Wi-Fi, Bluetooth</li>
+                        </ol>
+                    </div>
+
+                    <!-- Chapter 5: RAM -->
+                    <div class="chapter" id="ch5">
+                        <h3>Глава 5. Оперативная память (RAM)</h3>
+                        <div class="chapter-subtitle">«Рабочий стол» компьютера — временное хранилище данных</div>
+
+                        <p><strong>Оперативная память (RAM)</strong> — это место, где компьютер хранит и обрабатывает данные для выполнения текущих задач. В ней удерживается вся нужная информация для работы приложений, игр, запуска браузера и любых других действий на ПК в определённый момент времени.</p>
+
+                        <h4>Ключевые особенности</h4>
+                        <ul>
+                            <li><strong>Энергозависимость</strong> — при отключении питания все данные стираются</li>
+                            <li><strong>Буфер между CPU и накопителями</strong> — данные с диска сначала загружаются в RAM</li>
+                            <li><strong>Многоканальный режим</strong> — использование 2 или 4 модулей увеличивает пропускную способность</li>
+                        </ul>
+
+                        <h4>DDR4 vs DDR5</h4>
+                        <table class="compatibility-table">
+                            <tr><th>Параметр</th><th>DDR4</th><th>DDR5</th></tr>
+                            <tr><td><strong>Частоты</strong></td><td>2133–3200 МГц (до 4000+ оверклок)</td><td>4800–6400 МГц (до 8000+ оверклок)</td></tr>
+                            <tr><td><strong>Пропускная способность</strong></td><td>До 25.6 ГБ/с</td><td>До 51.2 ГБ/с</td></tr>
+                            <tr><td><strong>Напряжение</strong></td><td>1.2 В</td><td>1.1 В</td></tr>
+                            <tr><td><strong>Совместимость</strong></td><td>Intel 10–13 поколение, AMD Ryzen 3000–5000</td><td>Intel 12+ поколение, AMD Ryzen 7000+</td></tr>
+                            <tr><td><strong>Цена</strong></td><td>Ниже</td><td>Выше, но снижается</td></tr>
+                        </table>
+
+                        <h4>Сколько памяти нужно?</h4>
+                        <div class="spec-grid">
+                            <div class="spec-card">
+                                <div class="spec-label">Офис / Интернет</div>
+                                <div class="spec-value">8–16 ГБ</div>
+                            </div>
+                            <div class="spec-card">
+                                <div class="spec-label">Игры 2025</div>
+                                <div class="spec-value">16–32 ГБ</div>
+                            </div>
+                            <div class="spec-card">
+                                <div class="spec-label">Профессиональная работа</div>
+                                <div class="spec-value">32–64 ГБ</div>
+                            </div>
+                            <div class="spec-card">
+                                <div class="spec-label">Видеомонтаж / 3D</div>
+                                <div class="spec-value">64–128 ГБ</div>
+                            </div>
+                        </div>
+
+                        <h4>Важные параметры</h4>
+                        <ul>
+                            <li><strong>Объём</strong> — измеряется в ГБ. Чем больше, тем больше задач можно выполнять одновременно</li>
+                            <li><strong>Частота</strong> — измеряется в МГц. Влияет на скорость обмена данными с процессором</li>
+                            <li><strong>Тайминги (CL)</strong> — задержки при доступе к данным. Меньше = быстрее</li>
+                            <li><strong>Количество каналов</strong> — Dual Channel (2 модуля) или Quad Channel (4 модуля)</li>
+                        </ul>
+
+                        <div class="info-box warning">
+                            <div class="info-box-title">⚠️ Важно!</div>
+                            <p>Для активации Dual Channel используйте 2 или 4 модуля памяти. Устанавливайте их в слоты одного цвета (обычно A2 и B2). Один модуль работает в Single Channel — производительность падает на 10–15%.</p>
+                        </div>
+                    </div>
+
+                    <!-- Chapter 6: GPU -->
+                    <div class="chapter" id="ch6">
+                        <h3>Глава 6. Видеокарта (GPU)</h3>
+                        <div class="chapter-subtitle">Отвечает за всё, что вы видите на экране</div>
+
+                        <p><strong>Видеокарта</strong> отвечает за то, что пользователь видит на мониторе. Она обрабатывает графику, рендерит 3D-объекты, декодирует видео и выводит изображение на дисплей.</p>
+
+                        <h4>Типы видеокарт</h4>
+                        <table class="compatibility-table">
+                            <tr><th>Тип</th><th>Описание</th><th>Для кого</th></tr>
+                            <tr><td><strong>Интегрированная</strong></td><td>Встроена в процессор или материнскую плату</td><td>Офис, интернет, простые игры</td></tr>
+                            <tr><td><strong>Дискретная</strong></td><td>Отдельная плата в слот PCIe</td><td>Игры, профессиональная графика, монтаж</td></tr>
+                        </table>
+
+                        <h4>Основные производители дискретных видеокарт</h4>
+                        <p><strong>NVIDIA</strong> — лидирует в сегменте высокопроизводительных решений для игр и профессиональной визуализации с линейками GeForce RTX. <strong>AMD</strong> — предлагает конкурентоспособные решения серии Radeon RX с привлекательным соотношением цены и производительности.</p>
+
+                        <h4>Ключевые характеристики</h4>
+                        <div class="spec-grid">
+                            <div class="spec-card">
+                                <div class="spec-label">Видеопамять (VRAM)</div>
+                                <div class="spec-value">4–24 ГБ</div>
+                            </div>
+                            <div class="spec-card">
+                                <div class="spec-label">Тип памяти</div>
+                                <div class="spec-value">GDDR6 / GDDR6X</div>
+                            </div>
+                            <div class="spec-card">
+                                <div class="spec-label">Энергопотребление</div>
+                                <div class="spec-value">75–450 Вт</div>
+                            </div>
+                            <div class="spec-card">
+                                <div class="spec-label">Интерфейс</div>
+                                <div class="spec-value">PCIe x16</div>
+                            </div>
+                        </div>
+
+                        <h4>Технологии</h4>
+                        <ul>
+                            <li><strong>Трассировка лучей (Ray Tracing)</strong> — реалистичное освещение и отражения в играх</li>
+                            <li><strong>DLSS (NVIDIA)</strong> — технология масштабирования с ИИ для повышения FPS</li>
+                            <li><strong>FSR (AMD)</strong> — аналог DLSS, работает на видеокартах любых производителей</li>
+                        </ul>
+
+                        <h4>Как выбрать видеокарту</h4>
+                        <ol>
+                            <li><strong>Определите бюджет</strong> — видеокарта часто занимает 30–50% стоимости сборки</li>
+                            <li><strong>Учитывайте разрешение монитора</strong> — для 1080p достаточно mid-range, для 4K нужен топ</li>
+                            <li><strong>Проверьте объём VRAM</strong> — современные игры требуют минимум 6–8 ГБ</li>
+                            <li><strong>Учтите размеры</strong> — убедитесь, что видеокарта поместится в корпус</li>
+                            <li><strong>Проверьте блок питания</strong> — мощные видеокарты требуют 650+ Вт</li>
+                        </ol>
+
+                        <div class="info-box">
+                            <div class="info-box-title">💡 Правило выбора VRAM</div>
+                            <p>1080p — 6–8 ГБ достаточно. 1440p — 8–12 ГБ рекомендуется. 4K — 12–24 ГБ для комфортной игры. Для профессиональной работы (3D, видеомонтаж) — чем больше, тем лучше.</p>
+                        </div>
+                    </div>
+
+                    <!-- Chapter 7: Storage -->
+                    <div class="chapter" id="ch7">
+                        <h3>Глава 7. Накопители</h3>
+                        <div class="chapter-subtitle">Где хранятся ваши файлы, программы и операционная система</div>
+
+                        <p><strong>Носители информации</strong> представляют собой физические среды, предназначенные для хранения данных в цифровом формате. Их разнообразие обусловлено потребностью в различных характеристиках хранения, доступа и долговечности информации.</p>
+
+                        <h4>SSD vs HDD</h4>
+                        <table class="compatibility-table">
+                            <tr><th>Параметр</th><th>SSD (твердотельный)</th><th>HDD (жёсткий диск)</th></tr>
+                            <tr><td><strong>Скорость чтения</strong></td><td>500–7000 МБ/с</td><td>80–200 МБ/с</td></tr>
+                            <tr><td><strong>Скорость записи</strong></td><td>300–5000 МБ/с</td><td>80–200 МБ/с</td></tr>
+                            <tr><td><strong>Время доступа</strong></td><td>0.1 мс</td><td>5–10 мс</td></tr>
+                            <tr><td><strong>Надёжность</strong></td><td>Высокая (нет движущихся частей)</td><td>Средняя (есть механика)</td></tr>
+                            <tr><td><strong>Шум</strong></td><td>Бесшумный</td><td>Шумит при работе</td></tr>
+                            <tr><td><strong>Цена за ГБ</strong></td><td>Выше</td><td>Ниже</td></tr>
+                            <tr><td><strong>Ресурс</strong></td><td>Ограничен числом циклов записи</td><td>Практически неограничен</td></tr>
+                        </table>
+
+                        <h4>Типы SSD</h4>
+                        <ul>
+                            <li><strong>SATA SSD</strong> — скорость до 550 МБ/с, подключается через SATA-кабель, 2.5" форм-фактор</li>
+                            <li><strong>M.2 SATA</strong> — тот же SATA, но компактный форм-фактор M.2</li>
+                            <li><strong>M.2 NVMe (PCIe 3.0)</strong> — скорость до 3500 МБ/с, современный стандарт</li>
+                            <li><strong>M.2 NVMe (PCIe 4.0)</strong> — скорость до 7000 МБ/с, требует поддержки материнской платы</li>
+                            <li><strong>M.2 NVMe (PCIe 5.0)</strong> — скорость до 14000 МБ/с, топовые решения</li>
+                        </ul>
+
+                        <h4>Рекомендуемая конфигурация</h4>
+                        <div class="info-box success">
+                            <div class="info-box-title">✅ Оптимальное решение</div>
+                            <p><strong>SSD M.2 NVMe 500–1000 ГБ</strong> — для операционной системы, программ и часто используемых игр. Обеспечивает мгновенную загрузку и отклик.<br><br>
+                            <strong>HDD 1–4 ТБ</strong> — для хранения медиафайлов, архивов, редко используемых данных. Экономичное решение для больших объёмов.</p>
+                        </div>
+
+                        <h4>Форм-факторы</h4>
+                        <ul>
+                            <li><strong>2.5"</strong> — стандартный размер для ноутбуков и SATA SSD</li>
+                            <li><strong>3.5"</strong> — стандартный размер для настольных HDD</li>
+                            <li><strong>M.2 2280</strong> — компактный форм-фактор SSD (22×80 мм)</li>
+                            <li><strong>M.2 22110</strong> — удлинённая версия для серверных решений</li>
+                        </ul>
+                    </div>
+
+                    <!-- Chapter 8: PSU -->
+                    <div class="chapter" id="ch8">
+                        <h3>Глава 8. Блок питания (PSU)</h3>
+                        <div class="chapter-subtitle">Сердце системы — обеспечивает энергией все компоненты</div>
+
+                        <p><strong>Блок питания</strong> — это устройство, предназначенное для преобразования напряжения переменного тока от сети (220В) в напряжение постоянного тока с целью питания компьютера. В некоторой степени блок питания также выполняет функции стабилизации и защиты от незначительных помех.</p>
+
+                        <h4>Мощность блока питания</h4>
+                        <p>Мощность измеряется в ваттах (Вт) и должна превышать суммарное энергопотребление всех компонентов системы с запасом 20–30%.</p>
+
+                        <div class="spec-grid">
+                            <div class="spec-card">
+                                <div class="spec-label">Офисный ПК</div>
+                                <div class="spec-value">400–500 Вт</div>
+                            </div>
+                            <div class="spec-card">
+                                <div class="spec-label">Игровой ПК (mid-range)</div>
+                                <div class="spec-value">650–750 Вт</div>
+                            </div>
+                            <div class="spec-card">
+                                <div class="spec-label">Игровой ПК (high-end)</div>
+                                <div class="spec-value">850–1000 Вт</div>
+                            </div>
+                            <div class="spec-card">
+                                <div class="spec-label">Рабочая станция</div>
+                                <div class="spec-value">1000–1200+ Вт</div>
+                            </div>
+                        </div>
+
+                        <h4>Сертификат 80 Plus</h4>
+                        <p>Сертификат гарантирует, что блок питания имеет КПД (коэффициент полезного действия) не ниже 80% при нагрузке 20%, 50% и 100%.</p>
+
+                        <table class="compatibility-table">
+                            <tr><th>Уровень</th><th>КПД при 20%</th><th>КПД при 50%</th><th>КПД при 100%</th></tr>
+                            <tr><td>80 Plus</td><td>80%</td><td>80%</td><td>80%</td></tr>
+                            <tr><td>Bronze</td><td>82%</td><td>85%</td><td>82%</td></tr>
+                            <tr><td>Silver</td><td>85%</td><td>88%</td><td>85%</td></tr>
+                            <tr><td>Gold</td><td>87%</td><td>90%</td><td>87%</td></tr>
+                            <tr><td>Platinum</td><td>90%</td><td>92%</td><td>89%</td></tr>
+                            <tr><td>Titanium</td><td>92%</td><td>94%</td><td>90%</td></tr>
+                        </table>
+
+                        <h4>Модульность</h4>
+                        <ul>
+                            <li><strong>Non-modular</strong> — все кабели припаяны к блоку, дешевле, но сложнее убрать лишние провода</li>
+                            <li><strong>Semi-modular</strong> — основные кабели припаяны, остальные отсоединяются</li>
+                            <li><strong>Fully modular</strong> — все кабели отсоединяются, максимально чистая сборка</li>
+                        </ul>
+
+                        <div class="info-box warning">
+                            <div class="info-box-title">⚠️ Никогда не экономите на блоке питания!</div>
+                            <p>Дешёвый блок питания может вывести из строя все компоненты системы. Выбирайте блоки от известных производителей: Corsair, Seasonic, be quiet!, EVGA, Cooler Master, Thermaltake.</p>
+                        </div>
+                    </div>
+
+                    <!-- Chapter 9: Cooling -->
+                    <div class="chapter" id="ch9">
+                        <h3>Глава 9. Система охлаждения</h3>
+                        <div class="chapter-subtitle">Поддержание оптимальной температуры компонентов</div>
+
+                        <p><strong>Система охлаждения</strong> — это комплекс устройств и технологий, предназначенных для отвода тепла, которое выделяют процессор, видеокарта и другие компоненты во время работы. Если тепло не убрать, температура может достичь критических значений (90–100°C), что опасно для электроники.</p>
+
+                        <h4>Типы систем охлаждения</h4>
+
+                        <h5>1. Воздушное охлаждение</h5>
+                        <p>Самый распространённый и простой метод. Использует радиатор из теплопроводных материалов (алюминия или меди), который крепится к нагревающемуся компоненту. Радиатор увеличивает площадь контакта с воздухом, а вентилятор (кулер) прогоняет воздух через его рёбра, унося тепло.</p>
+                        <ul>
+                            <li><strong>Преимущества:</strong> низкая стоимость, простота установки, высокая надёжность</li>
+                            <li><strong>Недостатки:</strong> ограниченная эффективность при экстремальных нагрузках, возможный шум</li>
+                        </ul>
+
+                        <h5>2. Жидкостное охлаждение (СЖО)</h5>
+                        <p>Использует хладагент — обычно дистиллированную воду или специальную жидкость. Водоблок, прикреплённый к процессору, забирает тепло и передаёт его жидкости. Насос гоняет хладагент по трубкам к радиатору, где тепло рассеивается с помощью вентиляторов.</p>
+                        <ul>
+                            <li><strong>Преимущества:</strong> высокая эффективность, охлаждение нескольких компонентов, эстетичный вид</li>
+                            <li><strong>Недостатки:</strong> высокая стоимость, сложность установки, теоретический риск утечки</li>
+                        </ul>
+
+                        <h5>3. Пассивное охлаждение</h5>
+                        <p>Обходится без вентиляторов и насосов, полагаясь на естественную конвекцию. Крупный радиатор забирает тепло и рассеивает его в окружающий воздух.</p>
+                        <ul>
+                            <li><strong>Применение:</strong> системы с низким энергопотреблением, медиацентры, системы, где тишина — приоритет</li>
+                        </ul>
+
+                        <h4>Оптимальные температуры</h4>
+                        <table class="compatibility-table">
+                            <tr><th>Компонент</th><th>Простой</th><th>Нагрузка</th><th>Критическая</th></tr>
+                            <tr><td>CPU (процессор)</td><td>30–40°C</td><td>60–75°C</td><td>90–100°C</td></tr>
+                            <tr><td>GPU (видеокарта)</td><td>30–45°C</td><td>65–80°C</td><td>90–105°C</td></tr>
+                            <tr><td>VRM (питание CPU)</td><td>30–50°C</td><td>70–90°C</td><td>110°C+</td></tr>
+                            <tr><td>SSD (накопитель)</td><td>30–40°C</td><td>40–60°C</td><td>70°C+</td></tr>
+                        </table>
+
+                        <div class="info-box">
+                            <div class="info-box-title">💡 Совет по организации воздушного потока</div>
+                            <p>Организуйте правильное направление воздушного потока: <strong>спереди и снизу — холодный воздух внутрь, сзади и сверху — горячий наружу</strong>. Это создаёт эффективную циркуляцию и снижает температуру на 5–10°C.</p>
+                        </div>
+                    </div>
+
+                    <!-- Chapter 10: Case -->
+                    <div class="chapter" id="ch10">
+                        <h3>Глава 10. Корпус</h3>
+                        <div class="chapter-subtitle">Не только внешний вид, но и функциональность</div>
+
+                        <p><strong>Корпус компьютера</strong> — это не просто красивая обёртка. Он защищает компоненты от пыли и механических повреждений, обеспечивает правильную циркуляцию воздуха и влияет на удобство сборки и дальнейшего обслуживания.</p>
+
+                        <h4>Форм-факторы корпусов</h4>
+                        <table class="compatibility-table">
+                            <tr><th>Форм-фактор</th><th>Поддерживаемые платы</th><th>Особенности</th></tr>
+                            <tr><td><strong>Full Tower</strong></td><td>E-ATX, ATX, Micro-ATX, Mini-ITX</td><td>Максимум места, лучшее охлаждение, тяжёлый</td></tr>
+                            <tr><td><strong>Mid Tower</strong></td><td>ATX, Micro-ATX, Mini-ITX</td><td>Оптимальный баланс, самый популярный</td></tr>
+                            <tr><td><strong>Mini Tower</strong></td><td>Micro-ATX, Mini-ITX</td><td>Компактный, ограниченное пространство</td></tr>
+                            <tr><td><strong>Small Form Factor</strong></td><td>Mini-ITX</td><td>Минимальный размер, сложная сборка</td></tr>
+                        </table>
+
+                        <h4>На что обращать внимание</h4>
+                        <ol>
+                            <li><strong>Совместимость с материнской платой</strong> — проверьте, поддерживает ли корпус форм-фактор вашей платы</li>
+                            <li><strong>Длина видеокарты</strong> — измерьте максимальную длину GPU, которую вмещает корпус</li>
+                            <li><strong>Высота кулера CPU</strong> — для воздушного охлаждения проверьте максимальную высоту</li>
+                            <li><strong>Место для радиатора СЖО</strong> — если планируете водянку, проверьте поддерживаемые размеры радиатора</li>
+                            <li><strong>Вентиляция</strong> — чем больше мест для вентиляторов, тем лучше охлаждение</li>
+                            <li><strong>Фильтры пыли</strong> — облегчают чистку и продлевают жизнь компонентов</li>
+                            <li><strong>Управление кабелями</strong> — задняя панель для проводов делает сборку аккуратной</li>
+                        </ol>
+
+                        <div class="info-box warning">
+                            <div class="info-box-title">⚠️ Частая ошибка</div>
+                            <p>Не покупайте самый дешёвый корпус с закрытой передней панелью без вентиляционных отверстий. Такие корпуса превращают компьютер в духовку. Выбирайте корпуса с сетчатой передней панелью для лучшего притока воздуха.</p>
+                        </div>
+                    </div>
+
+                    <!-- Chapter 11: Preparation -->
+                    <div class="chapter" id="ch11">
+                        <h3>Глава 11. Подготовка к сборке</h3>
+                        <div class="chapter-subtitle">Что нужно знать и подготовить перед началом</div>
+
+                        <h4>Необходимые инструменты</h4>
+                        <ul>
+                            <li><strong>Крестовая отвёртка Phillips #1 и #2</strong> — основной инструмент</li>
+                            <li><strong>Отвёртка Torx T15</strong> — для некоторых компонентов (опционально)</li>
+                            <li><strong>Ножницы для стяжек (кейбл-менеджмент)</strong></li>
+                            <li><strong>Фонарик или подсветка</strong> — для освещения тёмных мест</li>
+                            <li><strong>Антистатический браслет</strong> — защита от статического электричества</li>
+                        </ul>
+
+                        <h4>Рабочее место</h4>
+                        <ul>
+                            <li>Чистая, ровная поверхность (стол или пол)</li>
+                            <li>Хорошее освещение</li>
+                            <li>Достаточно места для раскладки компонентов</li>
+                            <li>Избегайте ковровых покрытий — они накапливают статику</li>
+                        </ul>
+
+                        <h4>Безопасность</h4>
+                        <div class="info-box danger">
+                            <div class="info-box-title">🛑 Важные правила безопасности</div>
+                            <ul style="margin: 0.5rem 0 0 1.5rem;">
+                                <li>Работайте с выключенным из розетки блоком питания</li>
+                                <li>Касайтесь заземлённого металлического предмета перед работой с компонентами</li>
+                                <li>Не прикасайтесь к золотым контактам компонентов</li>
+                                <li>Держите компоненты за края, не за микросхемы</li>
+                                <li>Не используйте магнитные отвёртки рядом с накопителями</li>
+                            </ul>
+                        </div>
+
+                        <h4>Чек-лист перед сборкой</h4>
+                        <ol>
+                            <li>Проверьте комплектацию всех компонентов</li>
+                            <li>Убедитесь в совместимости всех частей (сокет, форм-фактор, мощность БП)</li>
+                            <li>Подготовьте рабочее место</li>
+                            <li>Скачайте свежие драйверы на другом устройстве (на всякий случай)</li>
+                            <li>Подготовьте загрузочную флешку с Windows</li>
+                        </ol>
+                    </div>
+
+                    <!-- Chapter 12: Compatibility -->
+                    <div class="chapter" id="ch12">
+                        <h3>Глава 12. Таблица совместимости</h3>
+                        <div class="chapter-subtitle">Главные правила совместимости комплектующих</div>
+
+                        <p>Перед покупкой комплектующих необходимо проверить их совместимость. Вот основные правила, которые нужно соблюдать:</p>
+
+                        <h4>1. Процессор ↔ Материнская плата</h4>
+                        <div class="info-box">
+                            <div class="info-box-title">💡 Главное правило</div>
+                            <p><strong>Сокет процессора должен совпадать с сокетом материнской платы.</strong> Также чипсет платы должен поддерживать конкретную модель процессора.</p>
+                        </div>
+
+                        <table class="compatibility-table">
+                            <tr><th>Процессор</th><th>Сокет</th><th>Чипсеты</th><th>Память</th></tr>
+                            <tr><td>Intel Core 12–14 gen</td><td>LGA 1700</td><td>Z790, B760, H610</td><td>DDR4 / DDR5</td></tr>
+                            <tr><td>Intel Core 11 gen</td><td>LGA 1200</td><td>Z590, B560, H510</td><td>DDR4</td></tr>
+                            <tr><td>AMD Ryzen 7000</td><td>AM5</td><td>X670E, B650E, A620</td><td>DDR5</td></tr>
+                            <tr><td>AMD Ryzen 5000/3000</td><td>AM4</td><td>X570, B550, A520</td><td>DDR4</td></tr>
+                        </table>
+
+                        <h4>2. Материнская плата ↔ Оперативная память</h4>
+                        <ul>
+                            <li>Тип памяти (DDR4 или DDR5) должен поддерживаться платой</li>
+                            <li>Максимальный объём — проверьте спецификации платы</li>
+                            <li>Максимальная частота — зависит от чипсета и процессора</li>
+                            <li>Количество слотов — обычно 2 или 4</li>
+                        </ul>
+
+                        <h4>3. Материнская плата ↔ Видеокарта</h4>
+                        <ul>
+                            <li>Видеокарта подключается в слот <strong>PCIe x16</strong></li>
+                            <li>Версия PCIe (3.0, 4.0, 5.0) — обратно совместима</li>
+                            <li>Проверьте длину видеокарты и размер корпуса</li>
+                        </ul>
+
+                        <h4>4. Блок питания ↔ Все компоненты</h4>
+                        <div class="info-box warning">
+                            <div class="info-box-title">⚠️ Расчёт мощности</div>
+                            <p>Сложите мощность всех компонентов и добавьте 20–30% запаса:<br>
+                            CPU (65–250W) + GPU (75–450W) + RAM (5W/модуль) + SSD (3–7W) + HDD (7–15W) + вентиляторы (2–5W/шт) = <strong>итоговая мощность × 1.25</strong></p>
+                        </div>
+
+                        <h4>5. Корпус ↔ Материнская плата и видеокарта</h4>
+                        <ul>
+                            <li>Форм-фактор корпуса должен поддерживать форм-фактор платы</li>
+                            <li>Максимальная длина видеокарты в корпусе ≥ длина вашей GPU</li>
+                            <li>Максимальная высота кулера CPU ≥ высота вашего кулера</li>
+                        </ul>
+
+                        <h4>6. Материнская плата ↔ Накопители</h4>
+                        <ul>
+                            <li>Количество SATA-портов ≥ количество SATA-накопителей</li>
+                            <li>Количество M.2 слотов ≥ количество M.2 SSD</li>
+                            <li>Проверьте поддержку PCIe 4.0/5.0 для M.2, если используете быстрые SSD</li>
+                        </ul>
+                    </div>
+
+                    <!-- Chapter 13: Step-by-step -->
+                    <div class="chapter" id="ch13">
+                        <h3>Глава 13. Пошаговая сборка ПК</h3>
+                        <div class="chapter-subtitle">От распаковки до первого включения</div>
+
+                        <h4>Подготовка материнской платы (до установки в корпус)</h4>
+                        <ol class="step-list">
+                            <li><strong>Установите процессор</strong> — откройте рычаг сокета, совместите треугольник на CPU с меткой на сокете, аккуратно положите процессор, закройте рычаг. <strong>Не прилагайте усилий!</strong></li>
+                            <li><strong>Установите кулер процессора</strong> — нанесите термопасту (горошиной размером с горошину) на центр CPU, установите кулер по инструкции. Для Intel — защёлки, для AMD — рычаги.</li>
+                            <li><strong>Установите оперативную память</strong> — откройте защёлки слотов, совместите выемку на модуле с ключом в слоте, нажмите равномерно с двух сторон до щелчка. Используйте слоты A2 и B2 для Dual Channel.</li>
+                            <li><strong>Установите M.2 SSD</strong> — открутите фиксатор, вставьте SSD под углом 30°, прижмите и закрутите фиксатор. Снимите защитную плёнку с термопрокладки радиатора M.2, если он есть.</li>
+                        </ol>
+
+                        <h4>Установка в корпус</h4>
+                        <ol class="step-list">
+                            <li><strong>Установите заглушки в заднюю панель</strong> — выбейте заглушки, соответствующие разъёмам материнской платы (I/O Shield).</li>
+                            <li><strong>Установите материнскую плату</strong> — проверьте, что стойки совпадают с отверстиями, закрутите 6–9 винтов по периметру. <strong>Не перетягивайте!</strong></li>
+                            <li><strong>Установите блок питания</strong> — вставьте БП в нижнюю/верхнюю часть корпуса, закрутите 4 винта сзади. Вентилятором вниз, если корпус на ножках, или вверх, если на полу.</li>
+                            <li><strong>Установите видеокарту</strong> — снимите заглушки PCIe-слотов, откройте защёлку слота, вставьте GPU до щелчка, закрутите винты. Подключите кабели питания (6/8-pin).</li>
+                            <li><strong>Установите SATA-накопители</strong> — закрепите в отсеке 2.5" или 3.5", подключите SATA-кабель к плате и накопителю, подключите кабель питания.</li>
+                        </ol>
+
+                        <h4>Подключение кабелей питания и данных</h4>
+                        <ol class="step-list">
+                            <li><strong>24-pin ATX</strong> — главный кабель питания материнской платы. Вставьте до щелчка.</li>
+                            <li><strong>8-pin CPU (4+4)</strong> — питание процессора. Обычно в верхнем левом углу платы.</li>
+                            <li><strong>PCIe 6/8-pin</strong> — питание видеокарты. Может быть 6+2, 8+8 или даже 3×8 pin на топовых картах.</li>
+                            <li><strong>SATA Power</strong> — питание SATA-накопителей и некоторых вентиляторов.</li>
+                            <li><strong>Front Panel</strong> — кнопка питания, reset, индикаторы, USB 2.0/3.0, аудио. Смотрите схему на плате!</li>
+                            <li><strong>Вентиляторы</strong> — подключите к разъёмам SYS_FAN или CHA_FAN на плате.</li>
+                        </ol>
+
+                        <div class="info-box success">
+                            <div class="info-box-title">✅ Проверка перед первым запуском</div>
+                            <ul style="margin: 0.5rem 0 0 1.5rem;">
+                                <li>Все кабели плотно вставлены и защёлкнуты</li>
+                                <li>Нет болтающихся винтов внутри корпуса</li>
+                                <li>Все вентиляторы подключены</li>
+                                <li>Термопаста нанесена (но не лишняя!)</li>
+                                <li>Процессор и память установлены правильно</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Chapter 14: First Boot -->
+                    <div class="chapter" id="ch14">
+                        <h3>Глава 14. Первый запуск и настройка</h3>
+                        <div class="chapter-subtitle">BIOS, установка Windows и драйверов</div>
+
+                        <h4>Первое включение</h4>
+                        <ol>
+                            <li>Подключите кабель питания к БП и розетке</li>
+                            <li>Подключите монитор к видеокарте (не к материнской плате!)</li>
+                            <li>Подключите клавиатуру и мышь</li>
+                            <li>Вставьте загрузочную флешку с Windows</li>
+                            <li>Нажмите кнопку питания</li>
+                        </ol>
+
+                        <h4>Вход в BIOS/UEFI</h4>
+                        <p>При первом запуске нажмите клавишу для входа в BIOS (обычно <strong>DEL</strong> или <strong>F2</strong>). На экране появится логотип производителя материнской платы.</p>
+
+                        <h4>Что проверить в BIOS</h4>
+                        <ul>
+                            <li><strong>CPU</strong> — правильно ли определился процессор и частота</li>
+                            <li><strong>RAM</strong> — определился ли весь объём памяти и правильная ли частота (включите XMP/DOCP профиль!)</li>
+                            <li><strong>Накопители</strong> — видит ли система все SSD и HDD</li>
+                            <li><strong>Температуры</strong> — CPU в простое должен быть 30–45°C</li>
+                            <li><strong>Порядок загрузки</strong> — установите флешку первой для установки Windows</li>
+                        </ul>
+
+                        <div class="info-box warning">
+                            <div class="info-box-title">⚠️ Включите XMP/DOCP!</div>
+                            <p>По умолчанию память работает на базовой частоте (2133/2400 МГц), а не на заявленной. В BIOS найдите профиль XMP (Intel) или DOCP (AMD) и включите его — это даст прирост производительности на 10–20%.</p>
+                        </div>
+
+                        <h4>Установка Windows</h4>
+                        <ol>
+                            <li>Сохраните настройки BIOS (F10) и перезагрузитесь</li>
+                            <li>Начнётся загрузка с флешки, запустится установщик Windows</li>
+                            <li>Выберите язык, версию Windows (Home/Pro)</li>
+                            <li>Выберите «Выборочная установка», укажите SSD для системы</li>
+                            <li>Дождитесь завершения установки (10–20 минут)</li>
+                            <li>Следуйте инструкциям на экране (регион, раскладка, учётная запись)</li>
+                        </ol>
+
+                        <h4>Установка драйверов</h4>
+                        <p>После установки Windows установите драйверы в следующем порядке:</p>
+                        <ol>
+                            <li><strong>Чипсет материнской платы</strong> — с сайта производителя платы</li>
+                            <li><strong>Видеокарта</strong> — NVIDIA GeForce Experience или AMD Adrenalin</li>
+                            <li><strong>Звук</strong> — Realtek или другой аудиочип</li>
+                            <li><strong>Сеть</strong> — LAN, Wi-Fi, Bluetooth</li>
+                            <li><strong>Дополнительно</strong> — RGB-контроллеры, утилиты мониторинга</li>
+                        </ol>
+
+                        <div class="info-box success">
+                            <div class="info-box-title">✅ Готово!</div>
+                            <p>После установки всех драйверов и обновлений Windows ваш компьютер полностью готов к работе. Рекомендуется запустить стресс-тест (AIDA64, FurMark) для проверки стабильности системы.</p>
+                        </div>
+                    </div>
+
+                    <!-- Chapter 15: Build Examples -->
+                    <div class="chapter" id="ch15">
+                        <h3>Глава 15. Примеры сборок 2025–2026</h3>
+                        <div class="chapter-subtitle">Рекомендуемые конфигурации для разных задач и бюджетов</div>
+
+                        <h4>💰 Бюджетная сборка (~50 000 ₽)</h4>
+                        <p>Для офиса, учёбы, интернета и простых игр</p>
+                        <table class="compatibility-table">
+                            <tr><th>Компонент</th><th>Модель</th><th>Примерная цена</th></tr>
+                            <tr><td>Процессор</td><td>Intel Core i3-14100F / AMD Ryzen 5 5600</td><td>8 000 ₽</td></tr>
+                            <tr><td>Материнская плата</td><td>B760 / B550</td><td>7 000 ₽</td></tr>
+                            <tr><td>Оперативная память</td><td>16 GB DDR4 3200 MHz (2×8)</td><td>4 000 ₽</td></tr>
+                            <tr><td>Видеокарта</td><td>Intel Arc A380 / GTX 1650</td><td>10 000 ₽</td></tr>
+                            <tr><td>Накопитель</td><td>SSD M.2 NVMe 500 GB</td><td>4 000 ₽</td></tr>
+                            <tr><td>Блок питания</td><td>500W 80+ Bronze</td><td>4 000 ₽</td></tr>
+                            <tr><td>Корпус</td><td>Mid Tower</td><td>4 000 ₽</td></tr>
+                            <tr><td>Кулер</td><td>Box-кулер (в комплекте с CPU)</td><td>0 ₽</td></tr>
+                            <tr style="background: var(--primary-light); font-weight: 700;"><td>ИТОГО</td><td></td><td>~41 000 ₽</td></tr>
+                        </table>
+
+                        <h4>🎮 Игровая сборка (~100 000 ₽)</h4>
+                        <p>Для игр в 1080p/1440p на высоких настройках</p>
+                        <table class="compatibility-table">
+                            <tr><th>Компонент</th><th>Модель</th><th>Примерная цена</th></tr>
+                            <tr><td>Процессор</td><td>Intel Core i5-14600KF / AMD Ryzen 5 7600X</td><td>18 000 ₽</td></tr>
+                            <tr><td>Материнская плата</td><td>Z790 / B650</td><td>15 000 ₽</td></tr>
+                            <tr><td>Оперативная память</td><td>32 GB DDR5 5600 MHz (2×16)</td><td>10 000 ₽</td></tr>
+                            <tr><td>Видеокарта</td><td>RTX 4060 Ti / RX 7700 XT</td><td>35 000 ₽</td></tr>
+                            <tr><td>Накопитель</td><td>SSD M.2 NVMe 1 TB PCIe 4.0</td><td>7 000 ₽</td></tr>
+                            <tr><td>Блок питания</td><td>650W 80+ Gold</td><td>8 000 ₽</td></tr>
+                            <tr><td>Корпус</td><td>Mid Tower с хорошим воздушным потоком</td><td>6 000 ₽</td></tr>
+                            <tr><td>Кулер</td><td>Башенный воздушный / 240mm СЖО</td><td>4 000 ₽</td></tr>
+                            <tr style="background: var(--primary-light); font-weight: 700;"><td>ИТОГО</td><td></td><td>~103 000 ₽</td></tr>
+                        </table>
+
+                        <h4>🚀 Топовая сборка (~200 000+ ₽)</h4>
+                        <p>Для 4K-игр, профессионального рендеринга, стриминга</p>
+                        <table class="compatibility-table">
+                            <tr><th>Компонент</th><th>Модель</th><th>Примерная цена</th></tr>
+                            <tr><td>Процессор</td><td>Intel Core i9-14900K / AMD Ryzen 9 7950X3D</td><td>45 000 ₽</td></tr>
+                            <tr><td>Материнская плата</td><td>Z790 / X670E</td><td>35 000 ₽</td></tr>
+                            <tr><td>Оперативная память</td><td>32–64 GB DDR5 6000 MHz</td><td>15 000 ₽</td></tr>
+                            <tr><td>Видеокарта</td><td>RTX 4080 / RX 7900 XTX</td><td>80 000 ₽</td></tr>
+                            <tr><td>Накопитель</td><td>SSD M.2 NVMe 2 TB PCIe 4.0 + HDD 4 TB</td><td>15 000 ₽</td></tr>
+                            <tr><td>Блок питания</td><td>850W 80+ Gold / Platinum</td><td>15 000 ₽</td></tr>
+                            <tr><td>Корпус</td><td>Full Tower / Premium Mid Tower</td><td>12 000 ₽</td></tr>
+                            <tr><td>Кулер</td><td>360mm СЖО / Премиум башенный</td><td>12 000 ₽</td></tr>
+                            <tr style="background: var(--primary-light); font-weight: 700;"><td>ИТОГО</td><td></td><td>~229 000 ₽</td></tr>
+                        </table>
+
+                        <div class="info-box">
+                            <div class="info-box-title">💡 Помните!</div>
+                            <p>Цены указаны примерные и могут отличаться в зависимости от региона и магазина. Всегда проверяйте актуальные цены в интернет-магазинах (DNS, Ситилинк, Регард, ОЗОН, Wildberries) и сравнивайте предложения.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    
+    <!-- Configurator -->
+    <section class="configurator" id="configurator">
+        <div class="container">
+            <div class="section-header">
+                <h2>Конфигуратор ПК</h2>
+                <p>Соберите свой компьютер из базы данных. Система проверит совместимость компонентов автоматически.</p>
+            </div>
+
+            <div class="config-layout">
+                <!-- Left: Component Selection -->
+                <div class="config-selection">
+                    <div class="config-step" data-step="cpu">
+                        <div class="config-step-header">
+                            <div class="config-step-num">1</div>
+                            <div class="config-step-info">
+                                <h4>Процессор</h4>
+                                <p class="config-step-desc">Выберите CPU — «мозг» компьютера</p>
+                            </div>
+                            <div class="config-step-status" id="status-cpu">Не выбрано</div>
+                        </div>
+                        <div class="config-step-body">
+                            <div class="config-filters">
+                                <select id="filter-cpu-brand"><option value="">Все бренды</option><option value="Intel">Intel</option><option value="AMD">AMD</option></select>
+                                <select id="filter-cpu-socket"><option value="">Все сокеты</option></select>
+                            </div>
+                            <div class="config-items" id="list-cpu"></div>
+                        </div>
+                    </div>
+
+                    <div class="config-step" data-step="motherboard">
+                        <div class="config-step-header">
+                            <div class="config-step-num">2</div>
+                            <div class="config-step-info">
+                                <h4>Материнская плата</h4>
+                                <p class="config-step-desc">Связующий хаб всех компонентов</p>
+                            </div>
+                            <div class="config-step-status" id="status-motherboard">Не выбрано</div>
+                        </div>
+                        <div class="config-step-body">
+                            <div class="config-filters">
+                                <select id="filter-mb-chipset"><option value="">Все чипсеты</option></select>
+                                <select id="filter-mb-form"><option value="">Все форм-факторы</option></select>
+                            </div>
+                            <div class="config-items" id="list-motherboard"></div>
+                        </div>
+                    </div>
+
+                    <div class="config-step" data-step="memory">
+                        <div class="config-step-header">
+                            <div class="config-step-num">3</div>
+                            <div class="config-step-info">
+                                <h4>Оперативная память</h4>
+                                <p class="config-step-desc">Временное хранилище данных</p>
+                            </div>
+                            <div class="config-step-status" id="status-memory">Не выбрано</div>
+                        </div>
+                        <div class="config-step-body">
+                            <div class="config-filters">
+                                <select id="filter-ram-type"><option value="">Все типы</option></select>
+                                <select id="filter-ram-cap"><option value="">Все объёмы</option></select>
+                            </div>
+                            <div class="config-items" id="list-memory"></div>
+                        </div>
+                    </div>
+
+                    <div class="config-step" data-step="gpu">
+                        <div class="config-step-header">
+                            <div class="config-step-num">4</div>
+                            <div class="config-step-info">
+                                <h4>Видеокарта</h4>
+                                <p class="config-step-desc">Обработка графики и вывод изображения</p>
+                            </div>
+                            <div class="config-step-status" id="status-gpu">Не выбрано</div>
+                        </div>
+                        <div class="config-step-body">
+                            <div class="config-filters">
+                                <select id="filter-gpu-brand"><option value="">Все бренды</option><option value="NVIDIA">NVIDIA</option><option value="AMD">AMD</option><option value="Intel">Intel</option></select>
+                                <select id="filter-gpu-vram"><option value="">Весь VRAM</option></select>
+                            </div>
+                            <div class="config-items" id="list-gpu"></div>
+                        </div>
+                    </div>
+
+                    <div class="config-step" data-step="storage">
+                        <div class="config-step-header">
+                            <div class="config-step-num">5</div>
+                            <div class="config-step-info">
+                                <h4>Накопитель</h4>
+                                <p class="config-step-desc">Хранение данных и операционной системы</p>
+                            </div>
+                            <div class="config-step-status" id="status-storage">Не выбрано</div>
+                        </div>
+                        <div class="config-step-body">
+                            <div class="config-filters">
+                                <select id="filter-storage-type"><option value="">Все типы</option></select>
+                                <select id="filter-storage-cap"><option value="">Все объёмы</option></select>
+                            </div>
+                            <div class="config-items" id="list-storage"></div>
+                        </div>
+                    </div>
+
+                    <div class="config-step" data-step="psu">
+                        <div class="config-step-header">
+                            <div class="config-step-num">6</div>
+                            <div class="config-step-info">
+                                <h4>Блок питания</h4>
+                                <p class="config-step-desc">Питание всех компонентов системы</p>
+                            </div>
+                            <div class="config-step-status" id="status-psu">Не выбрано</div>
+                        </div>
+                        <div class="config-step-body">
+                            <div class="config-filters">
+                                <select id="filter-psu-watt"><option value="">Все мощности</option></select>
+                                <select id="filter-psu-eff"><option value="">Все сертификаты</option></select>
+                            </div>
+                            <div class="config-items" id="list-psu"></div>
+                        </div>
+                    </div>
+
+                    <div class="config-step" data-step="cooler">
+                        <div class="config-step-header">
+                            <div class="config-step-num">7</div>
+                            <div class="config-step-info">
+                                <h4>Система охлаждения</h4>
+                                <p class="config-step-desc">Отвод тепла от компонентов</p>
+                            </div>
+                            <div class="config-step-status" id="status-cooler">Не выбрано</div>
+                        </div>
+                        <div class="config-step-body">
+                            <div class="config-filters">
+                                <select id="filter-cooler-type"><option value="">Все типы</option></select>
+                            </div>
+                            <div class="config-items" id="list-cooler"></div>
+                        </div>
+                    </div>
+
+                    <div class="config-step" data-step="case">
+                        <div class="config-step-header">
+                            <div class="config-step-num">8</div>
+                            <div class="config-step-info">
+                                <h4>Корпус</h4>
+                                <p class="config-step-desc">Защита компонентов и организация воздушного потока</p>
+                            </div>
+                            <div class="config-step-status" id="status-case">Не выбрано</div>
+                        </div>
+                        <div class="config-step-body">
+                            <div class="config-filters">
+                                <select id="filter-case-form"><option value="">Все форм-факторы</option></select>
+                            </div>
+                            <div class="config-items" id="list-case"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Build Summary -->
+                <div class="config-summary">
+                    <div class="config-summary-inner">
+                        <h3>Ваша сборка</h3>
+                        <div class="config-build-list" id="buildList">
+                            <div class="config-build-empty">Выберите комплектующие, чтобы увидеть сборку</div>
+                        </div>
+
+                        <div class="config-warnings" id="configWarnings"></div>
+
+                        <div class="config-total">
+                            <div class="config-total-row">
+                                <span>Итого:</span>
+                                <span class="config-total-price" id="totalPrice">0 ₽</span>
+                            </div>
+                            <div class="config-total-note">Примерная стоимость в розницу</div>
+                        </div>
+
+                        <div class="config-actions">
+                            <button class="btn btn-primary" id="btnResetBuild" style="width:100%;justify-content:center">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                                Сбросить сборку
+                            </button>
+                        </div>
+
+                        <div class="config-power-info" id="powerInfo"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Components Database -->
+    <section class="components-db" id="database">
+        <div class="container">
+            <div class="section-header">
+                <h2>База данных комплектующих</h2>
+                <p>160 актуальных моделей процессоров, материнских плат, памяти, видеокарт, накопителей, блоков питания, кулеров и корпусов</p>
+            </div>
+
+            <div class="db-tabs">
+                <button class="db-tab active" data-category="cpu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="4" width="16" height="16" rx="2"/>
+                        <rect x="9" y="9" width="6" height="6"/>
+                        <path d="M15 2v2M15 20v2M9 2v2M9 20v2M20 9h2M2 9h2M20 15h2M2 15h2"/>
+                    </svg>
+                    Процессоры
+                </button>
+                <button class="db-tab" data-category="motherboard">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2"/>
+                        <line x1="8" y1="21" x2="16" y2="21"/>
+                        <line x1="12" y1="17" x2="12" y2="21"/>
+                    </svg>
+                    Материнские платы
+                </button>
+                <button class="db-tab" data-category="memory">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                    Память
+                </button>
+                <button class="db-tab" data-category="gpu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="M21 15l-5-5L5 21"/>
+                    </svg>
+                    Видеокарты
+                </button>
+                <button class="db-tab" data-category="storage">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    Накопители
+                </button>
+                <button class="db-tab" data-category="psu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                    БП
+                </button>
+                <button class="db-tab" data-category="cooler">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                    </svg>
+                    Охлаждение
+                </button>
+                <button class="db-tab" data-category="case">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2"/>
+                        <line x1="8" y1="21" x2="16" y2="21"/>
+                        <line x1="12" y1="17" x2="12" y2="21"/>
+                    </svg>
+                    Корпуса
+                </button>
+            </div>
+
+            <div class="db-search">
+                <input type="text" id="dbSearch" placeholder="Поиск по названию или бренду...">
+                <div class="db-filters">
+                    <select id="sortBy">
+                        <option value="name">По названию</option>
+                        <option value="price_asc">Цена ↑</option>
+                        <option value="price_desc">Цена ↓</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="db-grid" id="dbGrid"></div>
+            <div class="db-count" id="dbCount"></div>
+        </div>
+    </section>
+
+    <!-- Components -->
+    <section class="components" id="components">
+        <div class="container">
+            <div class="section-header">
+                <h2>Основные комплектующие</h2>
+                <p>Краткий обзор ключевых компонентов персонального компьютера</p>
+            </div>
+            <div class="components-grid">
+                <div class="component-card animate">
+                    <div class="component-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="4" width="16" height="16" rx="2"/>
+                            <rect x="9" y="9" width="6" height="6"/>
+                            <path d="M15 2v2M15 20v2M9 2v2M9 20v2M20 9h2M2 9h2M20 15h2M2 15h2"/>
+                        </svg>
+                    </div>
+                    <h3>Процессор (CPU)</h3>
+                    <p>Главный вычислительный центр — «мозг» компьютера. Intel и AMD. Ключевой параметр — сокет для совместимости.</p>
+                </div>
+                <div class="component-card animate delay-1">
+                    <div class="component-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </div>
+                    <h3>Материнская плата</h3>
+                    <p>Связующий хаб всех компонентов. Форм-факторы: ATX, Micro-ATX, Mini-ITX. Чипсет определяет возможности.</p>
+                </div>
+                <div class="component-card animate delay-2">
+                    <div class="component-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3>Оперативная память</h3>
+                    <p>Временное хранилище данных. Стандарты DDR4 и DDR5. Рекомендуется 16–32 ГБ. Работает в Dual Channel.</p>
+                </div>
+                <div class="component-card animate">
+                    <div class="component-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <path d="M21 15l-5-5L5 21"/>
+                        </svg>
+                    </div>
+                    <h3>Видеокарта (GPU)</h3>
+                    <p>Обработка графики. NVIDIA GeForce RTX и AMD Radeon RX. Для игр и профессиональной работы — дискретная.</p>
+                </div>
+                <div class="component-card animate delay-1">
+                    <div class="component-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <h3>Накопители</h3>
+                    <p>SSD — скорость, HDD — объём. M.2 NVMe — самый быстрый интерфейс. Рекомендуется SSD + HDD.</p>
+                </div>
+                <div class="component-card animate delay-2">
+                    <div class="component-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                    </div>
+                    <h3>Блок питания</h3>
+                    <p>Преобразует 220В в напряжение для компонентов. Мощность с запасом 20–30%. Сертификат 80 Plus.</p>
+                </div>
+                <div class="component-card animate">
+                    <div class="component-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                    </div>
+                    <h3>Система охлаждения</h3>
+                    <p>Воздушное, жидкостное (СЖО), пассивное. Поддержание температуры до 70–80°C под нагрузкой.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Возможности платформы</h2>
+                <p>Что включает в себя образовательная онлайн-платформа</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item animate">
+                    <div class="feature-number">1</div>
+                    <div class="feature-content">
+                        <h3>Учебник по комплектующим</h3>
+                        <p>15 глав с теоретическими материалами по каждому компоненту ПК простым языком с аналогиями из повседневной жизни.</p>
+                    </div>
+                </div>
+                <div class="feature-item animate delay-1">
+                    <div class="feature-number">2</div>
+                    <div class="feature-content">
+                        <h3>Интерактивный конфигуратор</h3>
+                        <p>Проверка совместимости компонентов по сокету, типу памяти, мощности блока питания и форм-фактору.</p>
+                    </div>
+                </div>
+                <div class="feature-item animate delay-2">
+                    <div class="feature-number">3</div>
+                    <div class="feature-content">
+                        <h3>База из 150+ моделей</h3>
+                        <p>Актуальные модели процессоров, материнских плат, видеокарт, памяти, накопителей и систем охлаждения.</p>
+                    </div>
+                </div>
+                <div class="feature-item animate">
+                    <div class="feature-number">4</div>
+                    <div class="feature-content">
+                        <h3>Система тестирования</h3>
+                        <p>30 вопросов различного типа с рекомендациями по повторению разделов на основе результатов.</p>
+                    </div>
+                </div>
+                <div class="feature-item animate delay-1">
+                    <div class="feature-number">5</div>
+                    <div class="feature-content">
+                        <h3>Адаптивный дизайн</h3>
+                        <p>Корректное отображение на всех устройствах — от смартфонов до десктопов, начиная с 320 пикселей.</p>
+                    </div>
+                </div>
+                <div class="feature-item animate delay-2">
+                    <div class="feature-number">6</div>
+                    <div class="feature-content">
+                        <h3>Фильтры и сравнение</h3>
+                        <p>Фильтрация по цене, производителю и характеристикам для быстрого подбора оптимальных компонентов.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>О проекте</h2>
+                <p>Индивидуальный проект учащегося 10Б класса МАОУ «Гимназия №7» г. Перми</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card animate">
+                    <h3>👤 Автор проекта</h3>
+                    <p><strong>Тё Георгий Александрович</strong><br>Учащийся 10Б класса<br>Муниципальное автономное общеобразовательное учреждение «Гимназия №7» г. Перми</p>
+                </div>
+                <div class="about-card animate delay-1">
+                    <h3>👨‍🏫 Руководитель</h3>
+                    <p><strong>Михайлов Андрей Эдуардович</strong><br>Учитель информатики<br>МАОУ «Гимназия №7» г. Перми</p>
+                </div>
+                <div class="about-card animate delay-2">
+                    <h3>🎯 Цель работы</h3>
+                    <p>Разработка образовательной онлайн-платформы, нацеленной на уменьшение базовой компьютерной неграмотности среди учащихся подростков и молодых людей.</p>
+                </div>
+                <div class="about-card animate delay-3">
+                    <h3>✅ Задачи</h3>
+                    <ul>
+                        <li>Анализ уровня компьютерной грамотности</li>
+                        <li>Изучение архитектуры современного ПК</li>
+                        <li>Разработка дизайна и макета сайта</li>
+                        <li>Создание контента и конфигуратора</li>
+                        <li>Проведение экспериментальной проверки</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">PC Edu</div>
+            <div class="footer-info">
+                Образовательная онлайн-платформа по комплектации настольного персонального компьютера<br>
+                Индивидуальный проект по информатике · 2025–2026 учебный год
+            </div>
+            <div class="footer-links">
+                <a href="#about-platform">О платформе</a>
+                <a href="#textbook">Учебник</a>
+                <a href="#components">Комплектующие</a>
+                <a href="#configurator">Конфигуратор</a>
+                <a href="#database">База данных</a>
+                <a href="#features">Возможности</a>
+            </div>
+            <div class="copyright">
+                © 2025 Тё Георгий Александрович · МАОУ «Гимназия №7» г. Перми · Все права защищены
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== УЧЕБНИК: Навигация по главам ==========
+        const chapters = document.querySelectorAll('.chapter');
+        const navLinks = document.querySelectorAll('.sidebar-nav a[data-chapter]');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const chapterId = link.getAttribute('data-chapter');
+
+                // Скрыть все главы
+                chapters.forEach(ch => ch.classList.remove('active'));
+                // Показать выбранную
+                document.getElementById(chapterId).classList.add('active');
+
+                // Обновить активную ссылку
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+
+                // Прокрутить к началу контента
+                document.querySelector('.textbook-content').scrollTop = 0;
+            });
+        });
+
+
+        // ========== Components Database ==========
+        const componentsDB = {"cpu": [{"name": "Intel Core i9-14900K", "socket": "LGA 1700", "cores": 24, "threads": 32, "base_clock": "3.2 GHz", "boost_clock": "6.0 GHz", "tdp": 125, "price": 45000, "brand": "Intel"}, {"name": "Intel Core i7-14700K", "socket": "LGA 1700", "cores": 20, "threads": 28, "base_clock": "3.4 GHz", "boost_clock": "5.6 GHz", "tdp": 125, "price": 32000, "brand": "Intel"}, {"name": "Intel Core i5-14600K", "socket": "LGA 1700", "cores": 14, "threads": 20, "base_clock": "3.5 GHz", "boost_clock": "5.3 GHz", "tdp": 125, "price": 22000, "brand": "Intel"}, {"name": "Intel Core i5-14400F", "socket": "LGA 1700", "cores": 10, "threads": 16, "base_clock": "2.5 GHz", "boost_clock": "4.7 GHz", "tdp": 65, "price": 15000, "brand": "Intel"}, {"name": "Intel Core i3-14100F", "socket": "LGA 1700", "cores": 4, "threads": 8, "base_clock": "3.5 GHz", "boost_clock": "4.7 GHz", "tdp": 58, "price": 8000, "brand": "Intel"}, {"name": "AMD Ryzen 9 7950X3D", "socket": "AM5", "cores": 16, "threads": 32, "base_clock": "4.2 GHz", "boost_clock": "5.7 GHz", "tdp": 120, "price": 52000, "brand": "AMD"}, {"name": "AMD Ryzen 9 7900X", "socket": "AM5", "cores": 12, "threads": 24, "base_clock": "4.7 GHz", "boost_clock": "5.6 GHz", "tdp": 170, "price": 35000, "brand": "AMD"}, {"name": "AMD Ryzen 7 7800X3D", "socket": "AM5", "cores": 8, "threads": 16, "base_clock": "4.2 GHz", "boost_clock": "5.0 GHz", "tdp": 120, "price": 32000, "brand": "AMD"}, {"name": "AMD Ryzen 7 7700X", "socket": "AM5", "cores": 8, "threads": 16, "base_clock": "4.5 GHz", "boost_clock": "5.4 GHz", "tdp": 105, "price": 25000, "brand": "AMD"}, {"name": "AMD Ryzen 5 7600X", "socket": "AM5", "cores": 6, "threads": 12, "base_clock": "4.7 GHz", "boost_clock": "5.3 GHz", "tdp": 105, "price": 18000, "brand": "AMD"}, {"name": "AMD Ryzen 5 7600", "socket": "AM5", "cores": 6, "threads": 12, "base_clock": "3.8 GHz", "boost_clock": "5.1 GHz", "tdp": 65, "price": 15000, "brand": "AMD"}, {"name": "AMD Ryzen 5 5600", "socket": "AM4", "cores": 6, "threads": 12, "base_clock": "3.5 GHz", "boost_clock": "4.4 GHz", "tdp": 65, "price": 8000, "brand": "AMD"}, {"name": "AMD Ryzen 5 5600G", "socket": "AM4", "cores": 6, "threads": 12, "base_clock": "3.9 GHz", "boost_clock": "4.4 GHz", "tdp": 65, "price": 9000, "brand": "AMD"}, {"name": "Intel Core i9-13900K", "socket": "LGA 1700", "cores": 24, "threads": 32, "base_clock": "3.0 GHz", "boost_clock": "5.8 GHz", "tdp": 125, "price": 40000, "brand": "Intel"}, {"name": "Intel Core i7-13700K", "socket": "LGA 1700", "cores": 16, "threads": 24, "base_clock": "3.4 GHz", "boost_clock": "5.4 GHz", "tdp": 125, "price": 28000, "brand": "Intel"}, {"name": "AMD Ryzen 9 5900X", "socket": "AM4", "cores": 12, "threads": 24, "base_clock": "3.7 GHz", "boost_clock": "4.8 GHz", "tdp": 105, "price": 22000, "brand": "AMD"}, {"name": "AMD Ryzen 7 5700X", "socket": "AM4", "cores": 8, "threads": 16, "base_clock": "3.4 GHz", "boost_clock": "4.6 GHz", "tdp": 65, "price": 14000, "brand": "AMD"}, {"name": "Intel Core i5-13600K", "socket": "LGA 1700", "cores": 14, "threads": 20, "base_clock": "3.5 GHz", "boost_clock": "5.1 GHz", "tdp": 125, "price": 20000, "brand": "Intel"}, {"name": "Intel Core i5-13400F", "socket": "LGA 1700", "cores": 10, "threads": 16, "base_clock": "2.5 GHz", "boost_clock": "4.6 GHz", "tdp": 65, "price": 13000, "brand": "Intel"}, {"name": "AMD Ryzen 5 5500", "socket": "AM4", "cores": 6, "threads": 12, "base_clock": "3.6 GHz", "boost_clock": "4.2 GHz", "tdp": 65, "price": 6500, "brand": "AMD"}], "motherboard": [{"name": "ASUS ROG STRIX Z790-E GAMING WIFI", "socket": "LGA 1700", "form_factor": "ATX", "chipset": "Z790", "ram_type": "DDR5", "ram_slots": 4, "max_ram": 192, "price": 45000, "brand": "ASUS"}, {"name": "MSI MAG B760 TOMAHAWK WIFI", "socket": "LGA 1700", "form_factor": "ATX", "chipset": "B760", "ram_type": "DDR5", "ram_slots": 4, "max_ram": 192, "price": 22000, "brand": "MSI"}, {"name": "Gigabyte B760M DS3H", "socket": "LGA 1700", "form_factor": "Micro-ATX", "chipset": "B760", "ram_type": "DDR4", "ram_slots": 4, "max_ram": 128, "price": 12000, "brand": "Gigabyte"}, {"name": "ASUS PRIME H610M-K D4", "socket": "LGA 1700", "form_factor": "Micro-ATX", "chipset": "H610", "ram_type": "DDR4", "ram_slots": 2, "max_ram": 64, "price": 7000, "brand": "ASUS"}, {"name": "MSI PRO Z790-A WIFI", "socket": "LGA 1700", "form_factor": "ATX", "chipset": "Z790", "ram_type": "DDR5", "ram_slots": 4, "max_ram": 192, "price": 28000, "brand": "MSI"}, {"name": "Gigabyte Z790 AORUS ELITE AX", "socket": "LGA 1700", "form_factor": "ATX", "chipset": "Z790", "ram_type": "DDR5", "ram_slots": 4, "max_ram": 192, "price": 32000, "brand": "Gigabyte"}, {"name": "ASUS TUF GAMING B760-PLUS WIFI", "socket": "LGA 1700", "form_factor": "ATX", "chipset": "B760", "ram_type": "DDR5", "ram_slots": 4, "max_ram": 192, "price": 20000, "brand": "ASUS"}, {"name": "MSI PRO B760M-A WIFI", "socket": "LGA 1700", "form_factor": "Micro-ATX", "chipset": "B760", "ram_type": "DDR5", "ram_slots": 4, "max_ram": 192, "price": 15000, "brand": "MSI"}, {"name": "ASUS ROG STRIX X670E-E GAMING WIFI", "socket": "AM5", "form_factor": "ATX", "chipset": "X670E", "ram_type": "DDR5", "ram_slots": 4, "max_ram": 192, "price": 48000, "brand": "ASUS"}, {"name": "MSI MAG X670E TOMAHAWK WIFI", "socket": "AM5", "form_factor": "ATX", "chipset": "X670E", "ram_type": "DDR5", "ram_slots": 4, "max_ram": 192, "price": 35000, "brand": "MSI"}, {"name": "Gigabyte B650E AORUS MASTER", "socket": "AM5", "form_factor": "ATX", "chipset": "B650E", "ram_type": "DDR5", "ram_slots": 4, "max_ram": 192, "price": 30000, "brand": "Gigabyte"}, {"name": "ASUS TUF GAMING B650-PLUS WIFI", "socket": "AM5", "form_factor": "ATX", "chipset": "B650", "ram_type": "DDR5", "ram_slots": 4, "max_ram": 192, "price": 22000, "brand": "ASUS"}, {"name": "MSI PRO B650M-A WIFI", "socket": "AM5", "form_factor": "Micro-ATX", "chipset": "B650", "ram_type": "DDR5", "ram_slots": 4, "max_ram": 128, "price": 15000, "brand": "MSI"}, {"name": "ASUS PRIME A620M-K", "socket": "AM5", "form_factor": "Micro-ATX", "chipset": "A620", "ram_type": "DDR5", "ram_slots": 2, "max_ram": 96, "price": 9000, "brand": "ASUS"}, {"name": "Gigabyte B650M DS3H", "socket": "AM5", "form_factor": "Micro-ATX", "chipset": "B650", "ram_type": "DDR5", "ram_slots": 4, "max_ram": 128, "price": 13000, "brand": "Gigabyte"}, {"name": "MSI MAG B550 TOMAHAWK", "socket": "AM4", "form_factor": "ATX", "chipset": "B550", "ram_type": "DDR4", "ram_slots": 4, "max_ram": 128, "price": 14000, "brand": "MSI"}, {"name": "ASUS ROG STRIX B550-F GAMING WIFI II", "socket": "AM4", "form_factor": "ATX", "chipset": "B550", "ram_type": "DDR4", "ram_slots": 4, "max_ram": 128, "price": 18000, "brand": "ASUS"}, {"name": "Gigabyte B550M DS3H", "socket": "AM4", "form_factor": "Micro-ATX", "chipset": "B550", "ram_type": "DDR4", "ram_slots": 4, "max_ram": 128, "price": 9000, "brand": "Gigabyte"}, {"name": "ASRock B450M Pro4", "socket": "AM4", "form_factor": "Micro-ATX", "chipset": "B450", "ram_type": "DDR4", "ram_slots": 4, "max_ram": 64, "price": 7000, "brand": "ASRock"}, {"name": "MSI A520M-A PRO", "socket": "AM4", "form_factor": "Micro-ATX", "chipset": "A520", "ram_type": "DDR4", "ram_slots": 2, "max_ram": 64, "price": 5500, "brand": "MSI"}], "memory": [{"name": "G.SKILL Trident Z5 RGB 32GB (2x16) DDR5-6000", "type": "DDR5", "capacity": 32, "speed": 6000, "latency": "CL30", "price": 12000, "brand": "G.SKILL"}, {"name": "Corsair Vengeance RGB 32GB (2x16) DDR5-5600", "type": "DDR5", "capacity": 32, "speed": 5600, "latency": "CL36", "price": 10000, "brand": "Corsair"}, {"name": "Kingston Fury Beast 32GB (2x16) DDR5-5200", "type": "DDR5", "capacity": 32, "speed": 5200, "latency": "CL40", "price": 8500, "brand": "Kingston"}, {"name": "Crucial Pro 32GB (2x16) DDR5-5600", "type": "DDR5", "capacity": 32, "speed": 5600, "latency": "CL46", "price": 9000, "brand": "Crucial"}, {"name": "G.SKILL Trident Z5 RGB 16GB (2x8) DDR5-6000", "type": "DDR5", "capacity": 16, "speed": 6000, "latency": "CL30", "price": 7000, "brand": "G.SKILL"}, {"name": "Corsair Vengeance 16GB (2x8) DDR5-5200", "type": "DDR5", "capacity": 16, "speed": 5200, "latency": "CL40", "price": 5500, "brand": "Corsair"}, {"name": "Kingston Fury Beast 16GB (2x8) DDR5-4800", "type": "DDR5", "capacity": 16, "speed": 4800, "latency": "CL38", "price": 5000, "brand": "Kingston"}, {"name": "G.SKILL Trident Z Neo 32GB (2x16) DDR4-3600", "type": "DDR4", "capacity": 32, "speed": 3600, "latency": "CL16", "price": 8000, "brand": "G.SKILL"}, {"name": "Corsair Vengeance LPX 32GB (2x16) DDR4-3200", "type": "DDR4", "capacity": 32, "speed": 3200, "latency": "CL16", "price": 6500, "brand": "Corsair"}, {"name": "Kingston Fury Beast 32GB (2x16) DDR4-3200", "type": "DDR4", "capacity": 32, "speed": 3200, "latency": "CL16", "price": 6000, "brand": "Kingston"}, {"name": "Crucial Ballistix 16GB (2x8) DDR4-3200", "type": "DDR4", "capacity": 16, "speed": 3200, "latency": "CL16", "price": 4000, "brand": "Crucial"}, {"name": "G.SKILL Ripjaws V 16GB (2x8) DDR4-3200", "type": "DDR4", "capacity": 16, "speed": 3200, "latency": "CL16", "price": 3500, "brand": "G.SKILL"}, {"name": "Corsair Vengeance LPX 16GB (2x8) DDR4-3200", "type": "DDR4", "capacity": 16, "speed": 3200, "latency": "CL16", "price": 3200, "brand": "Corsair"}, {"name": "Kingston Fury Beast 16GB (2x8) DDR4-3200", "type": "DDR4", "capacity": 16, "speed": 3200, "latency": "CL16", "price": 3000, "brand": "Kingston"}, {"name": "ADATA XPG Spectrix D50 16GB (2x8) DDR4-3200", "type": "DDR4", "capacity": 16, "speed": 3200, "latency": "CL16", "price": 2800, "brand": "ADATA"}, {"name": "G.SKILL Trident Z5 RGB 64GB (2x32) DDR5-5600", "type": "DDR5", "capacity": 64, "speed": 5600, "latency": "CL36", "price": 22000, "brand": "G.SKILL"}, {"name": "Corsair Vengeance 64GB (2x32) DDR5-5200", "type": "DDR5", "capacity": 64, "speed": 5200, "latency": "CL40", "price": 18000, "brand": "Corsair"}, {"name": "Kingston Fury Renegade 64GB (2x32) DDR5-6000", "type": "DDR5", "capacity": 64, "speed": 6000, "latency": "CL32", "price": 25000, "brand": "Kingston"}, {"name": "Crucial 8GB DDR4-3200", "type": "DDR4", "capacity": 8, "speed": 3200, "latency": "CL22", "price": 1500, "brand": "Crucial"}, {"name": "ADATA Premier 8GB DDR4-3200", "type": "DDR4", "capacity": 8, "speed": 3200, "latency": "CL22", "price": 1400, "brand": "ADATA"}], "gpu": [{"name": "NVIDIA GeForce RTX 4090", "vram": 24, "vram_type": "GDDR6X", "tdp": 450, "interface": "PCIe 4.0", "length": 336, "price": 150000, "brand": "NVIDIA"}, {"name": "NVIDIA GeForce RTX 4080 SUPER", "vram": 16, "vram_type": "GDDR6X", "tdp": 320, "interface": "PCIe 4.0", "length": 310, "price": 85000, "brand": "NVIDIA"}, {"name": "NVIDIA GeForce RTX 4070 Ti SUPER", "vram": 16, "vram_type": "GDDR6X", "tdp": 285, "interface": "PCIe 4.0", "length": 285, "price": 65000, "brand": "NVIDIA"}, {"name": "NVIDIA GeForce RTX 4070 SUPER", "vram": 12, "vram_type": "GDDR6X", "tdp": 220, "interface": "PCIe 4.0", "length": 267, "price": 50000, "brand": "NVIDIA"}, {"name": "NVIDIA GeForce RTX 4060 Ti", "vram": 8, "vram_type": "GDDR6", "tdp": 160, "interface": "PCIe 4.0", "length": 244, "price": 35000, "brand": "NVIDIA"}, {"name": "NVIDIA GeForce RTX 4060", "vram": 8, "vram_type": "GDDR6", "tdp": 115, "interface": "PCIe 4.0", "length": 240, "price": 28000, "brand": "NVIDIA"}, {"name": "AMD Radeon RX 7900 XTX", "vram": 24, "vram_type": "GDDR6", "tdp": 355, "interface": "PCIe 4.0", "length": 287, "price": 95000, "brand": "AMD"}, {"name": "AMD Radeon RX 7900 XT", "vram": 20, "vram_type": "GDDR6", "tdp": 300, "interface": "PCIe 4.0", "length": 276, "price": 70000, "brand": "AMD"}, {"name": "AMD Radeon RX 7800 XT", "vram": 16, "vram_type": "GDDR6", "tdp": 263, "interface": "PCIe 4.0", "length": 267, "price": 45000, "brand": "AMD"}, {"name": "AMD Radeon RX 7700 XT", "vram": 12, "vram_type": "GDDR6", "tdp": 245, "interface": "PCIe 4.0", "length": 269, "price": 38000, "brand": "AMD"}, {"name": "AMD Radeon RX 7600", "vram": 8, "vram_type": "GDDR6", "tdp": 165, "interface": "PCIe 4.0", "length": 204, "price": 25000, "brand": "AMD"}, {"name": "Intel Arc A770", "vram": 16, "vram_type": "GDDR6", "tdp": 225, "interface": "PCIe 4.0", "length": 300, "price": 22000, "brand": "Intel"}, {"name": "Intel Arc A750", "vram": 8, "vram_type": "GDDR6", "tdp": 190, "interface": "PCIe 4.0", "length": 280, "price": 18000, "brand": "Intel"}, {"name": "Intel Arc A580", "vram": 8, "vram_type": "GDDR6", "tdp": 175, "interface": "PCIe 4.0", "length": 253, "price": 15000, "brand": "Intel"}, {"name": "NVIDIA GeForce RTX 3050", "vram": 8, "vram_type": "GDDR6", "tdp": 130, "interface": "PCIe 4.0", "length": 224, "price": 18000, "brand": "NVIDIA"}, {"name": "AMD Radeon RX 6650 XT", "vram": 8, "vram_type": "GDDR6", "tdp": 180, "interface": "PCIe 4.0", "length": 241, "price": 20000, "brand": "AMD"}, {"name": "NVIDIA GeForce GTX 1650", "vram": 4, "vram_type": "GDDR5", "tdp": 75, "interface": "PCIe 3.0", "length": 229, "price": 10000, "brand": "NVIDIA"}, {"name": "AMD Radeon RX 6500 XT", "vram": 4, "vram_type": "GDDR6", "tdp": 107, "interface": "PCIe 4.0", "length": 191, "price": 12000, "brand": "AMD"}, {"name": "Intel Arc A380", "vram": 6, "vram_type": "GDDR6", "tdp": 75, "interface": "PCIe 4.0", "length": 221, "price": 10000, "brand": "Intel"}, {"name": "NVIDIA GeForce RTX 3090 Ti", "vram": 24, "vram_type": "GDDR6X", "tdp": 450, "interface": "PCIe 4.0", "length": 336, "price": 80000, "brand": "NVIDIA"}], "storage": [{"name": "Samsung 990 PRO 2TB", "type": "NVMe SSD", "interface": "M.2 PCIe 4.0", "capacity": 2000, "read_speed": 7450, "write_speed": 6900, "price": 18000, "brand": "Samsung"}, {"name": "Samsung 990 PRO 1TB", "type": "NVMe SSD", "interface": "M.2 PCIe 4.0", "capacity": 1000, "read_speed": 7450, "write_speed": 6900, "price": 10000, "brand": "Samsung"}, {"name": "Samsung 980 PRO 1TB", "type": "NVMe SSD", "interface": "M.2 PCIe 4.0", "capacity": 1000, "read_speed": 7000, "write_speed": 5000, "price": 8500, "brand": "Samsung"}, {"name": "WD Black SN850X 2TB", "type": "NVMe SSD", "interface": "M.2 PCIe 4.0", "capacity": 2000, "read_speed": 7300, "write_speed": 6600, "price": 16000, "brand": "Western Digital"}, {"name": "WD Black SN850X 1TB", "type": "NVMe SSD", "interface": "M.2 PCIe 4.0", "capacity": 1000, "read_speed": 7300, "write_speed": 6300, "price": 9000, "brand": "Western Digital"}, {"name": "Crucial T500 2TB", "type": "NVMe SSD", "interface": "M.2 PCIe 4.0", "capacity": 2000, "read_speed": 7400, "write_speed": 7000, "price": 15000, "brand": "Crucial"}, {"name": "Crucial T500 1TB", "type": "NVMe SSD", "interface": "M.2 PCIe 4.0", "capacity": 1000, "read_speed": 7300, "write_speed": 6800, "price": 8500, "brand": "Crucial"}, {"name": "Kingston KC3000 1TB", "type": "NVMe SSD", "interface": "M.2 PCIe 4.0", "capacity": 1000, "read_speed": 7000, "write_speed": 6000, "price": 8000, "brand": "Kingston"}, {"name": "ADATA XPG GAMMIX S70 Blade 1TB", "type": "NVMe SSD", "interface": "M.2 PCIe 4.0", "capacity": 1000, "read_speed": 7400, "write_speed": 5500, "price": 7500, "brand": "ADATA"}, {"name": "Samsung 870 EVO 1TB", "type": "SATA SSD", "interface": "SATA III", "capacity": 1000, "read_speed": 560, "write_speed": 530, "price": 6000, "brand": "Samsung"}, {"name": "Crucial MX500 1TB", "type": "SATA SSD", "interface": "SATA III", "capacity": 1000, "read_speed": 560, "write_speed": 510, "price": 5500, "brand": "Crucial"}, {"name": "WD Blue SA510 1TB", "type": "SATA SSD", "interface": "SATA III", "capacity": 1000, "read_speed": 560, "write_speed": 520, "price": 5000, "brand": "Western Digital"}, {"name": "Seagate Barracuda 2TB", "type": "HDD", "interface": "SATA III", "capacity": 2000, "read_speed": 190, "write_speed": 190, "price": 5000, "brand": "Seagate"}, {"name": "Seagate Barracuda 4TB", "type": "HDD", "interface": "SATA III", "capacity": 4000, "read_speed": 190, "write_speed": 190, "price": 8000, "brand": "Seagate"}, {"name": "WD Blue 2TB", "type": "HDD", "interface": "SATA III", "capacity": 2000, "read_speed": 180, "write_speed": 180, "price": 4500, "brand": "Western Digital"}, {"name": "WD Blue 4TB", "type": "HDD", "interface": "SATA III", "capacity": 4000, "read_speed": 180, "write_speed": 180, "price": 7000, "brand": "Western Digital"}, {"name": "Toshiba P300 2TB", "type": "HDD", "interface": "SATA III", "capacity": 2000, "read_speed": 200, "write_speed": 200, "price": 4000, "brand": "Toshiba"}, {"name": "Samsung 990 EVO 1TB", "type": "NVMe SSD", "interface": "M.2 PCIe 5.0/4.0", "capacity": 1000, "read_speed": 5000, "write_speed": 4200, "price": 9000, "brand": "Samsung"}, {"name": "Crucial P3 Plus 1TB", "type": "NVMe SSD", "interface": "M.2 PCIe 4.0", "capacity": 1000, "read_speed": 5000, "write_speed": 3600, "price": 5500, "brand": "Crucial"}, {"name": "Kingston NV2 1TB", "type": "NVMe SSD", "interface": "M.2 PCIe 4.0", "capacity": 1000, "read_speed": 3500, "write_speed": 2100, "price": 4500, "brand": "Kingston"}], "psu": [{"name": "Corsair RM1000x (2021)", "wattage": 1000, "efficiency": "80+ Gold", "modular": "Full", "price": 20000, "brand": "Corsair"}, {"name": "Corsair RM850x (2021)", "wattage": 850, "efficiency": "80+ Gold", "modular": "Full", "price": 16000, "brand": "Corsair"}, {"name": "Corsair RM750x (2021)", "wattage": 750, "efficiency": "80+ Gold", "modular": "Full", "price": 13000, "brand": "Corsair"}, {"name": "Corsair RM650x (2021)", "wattage": 650, "efficiency": "80+ Gold", "modular": "Full", "price": 11000, "brand": "Corsair"}, {"name": "Corsair RM550x (2021)", "wattage": 550, "efficiency": "80+ Gold", "modular": "Full", "price": 9500, "brand": "Corsair"}, {"name": "Seasonic PRIME TX-1000", "wattage": 1000, "efficiency": "80+ Titanium", "modular": "Full", "price": 35000, "brand": "Seasonic"}, {"name": "Seasonic FOCUS GX-850", "wattage": 850, "efficiency": "80+ Gold", "modular": "Full", "price": 18000, "brand": "Seasonic"}, {"name": "Seasonic FOCUS GX-750", "wattage": 750, "efficiency": "80+ Gold", "modular": "Full", "price": 15000, "brand": "Seasonic"}, {"name": "Seasonic FOCUS GX-650", "wattage": 650, "efficiency": "80+ Gold", "modular": "Full", "price": 12000, "brand": "Seasonic"}, {"name": "be quiet! Straight Power 12 1000W", "wattage": 1000, "efficiency": "80+ Platinum", "modular": "Full", "price": 28000, "brand": "be quiet!"}, {"name": "be quiet! Pure Power 12 M 850W", "wattage": 850, "efficiency": "80+ Gold", "modular": "Full", "price": 17000, "brand": "be quiet!"}, {"name": "be quiet! Pure Power 12 M 750W", "wattage": 750, "efficiency": "80+ Gold", "modular": "Full", "price": 14000, "brand": "be quiet!"}, {"name": "be quiet! Pure Power 12 M 650W", "wattage": 650, "efficiency": "80+ Gold", "modular": "Full", "price": 11500, "brand": "be quiet!"}, {"name": "be quiet! System Power 10 550W", "wattage": 550, "efficiency": "80+ Bronze", "modular": "Non", "price": 5500, "brand": "be quiet!"}, {"name": "Thermaltake Toughpower GF3 1000W", "wattage": 1000, "efficiency": "80+ Gold", "modular": "Full", "price": 22000, "brand": "Thermaltake"}, {"name": "Thermaltake Toughpower GF3 850W", "wattage": 850, "efficiency": "80+ Gold", "modular": "Full", "price": 18000, "brand": "Thermaltake"}, {"name": "Thermaltake Toughpower GF3 750W", "wattage": 750, "efficiency": "80+ Gold", "modular": "Full", "price": 15000, "brand": "Thermaltake"}, {"name": "Thermaltake Smart BX1 650W", "wattage": 650, "efficiency": "80+ Bronze", "modular": "Non", "price": 6000, "brand": "Thermaltake"}, {"name": "Thermaltake Smart BX1 550W", "wattage": 550, "efficiency": "80+ Bronze", "modular": "Non", "price": 5000, "brand": "Thermaltake"}, {"name": "Thermaltake Smart BX1 450W", "wattage": 450, "efficiency": "80+ Bronze", "modular": "Non", "price": 4000, "brand": "Thermaltake"}], "cooler": [{"name": "Noctua NH-D15 chromax.black", "type": "Воздушное", "tdp": 250, "height": 165, "noise": 24.6, "price": 12000, "brand": "Noctua"}, {"name": "Noctua NH-U12A chromax.black", "type": "Воздушное", "tdp": 200, "height": 158, "noise": 22.6, "price": 9000, "brand": "Noctua"}, {"name": "be quiet! Dark Rock Pro 4", "type": "Воздушное", "tdp": 250, "height": 163, "noise": 24.3, "price": 10000, "brand": "be quiet!"}, {"name": "be quiet! Dark Rock 4", "type": "Воздушное", "tdp": 200, "height": 159, "noise": 21.4, "price": 7000, "brand": "be quiet!"}, {"name": "be quiet! Pure Rock 2", "type": "Воздушное", "tdp": 150, "height": 155, "noise": 26.8, "price": 3500, "brand": "be quiet!"}, {"name": "Deepcool AK620", "type": "Воздушное", "tdp": 260, "height": 160, "noise": 28, "price": 5500, "brand": "Deepcool"}, {"name": "Deepcool AG400", "type": "Воздушное", "tdp": 220, "height": 150, "noise": 29, "price": 2500, "brand": "Deepcool"}, {"name": "Cooler Master Hyper 212 RGB", "type": "Воздушное", "tdp": 180, "height": 159, "noise": 30, "price": 3000, "brand": "Cooler Master"}, {"name": "Arctic Freezer 34 eSports DUO", "type": "Воздушное", "tdp": 210, "height": 157, "noise": 24.4, "price": 3500, "brand": "Arctic"}, {"name": "NZXT Kraken Elite 360 RGB", "type": "СЖО 360mm", "tdp": 300, "height": 360, "noise": 36, "price": 25000, "brand": "NZXT"}, {"name": "NZXT Kraken 240 RGB", "type": "СЖО 240mm", "tdp": 250, "height": 240, "noise": 33, "price": 18000, "brand": "NZXT"}, {"name": "Corsair iCUE H150i ELITE LCD XT", "type": "СЖО 360mm", "tdp": 300, "height": 360, "noise": 36, "price": 28000, "brand": "Corsair"}, {"name": "Corsair iCUE H100i ELITE LCD XT", "type": "СЖО 240mm", "tdp": 250, "height": 240, "noise": 33, "price": 20000, "brand": "Corsair"}, {"name": "Deepcool LT720", "type": "СЖО 360mm", "tdp": 300, "height": 360, "noise": 32, "price": 15000, "brand": "Deepcool"}, {"name": "Deepcool LT520", "type": "СЖО 240mm", "tdp": 250, "height": 240, "noise": 30, "price": 11000, "brand": "Deepcool"}, {"name": "Arctic Liquid Freezer III 360", "type": "СЖО 360mm", "tdp": 300, "height": 360, "noise": 30, "price": 14000, "brand": "Arctic"}, {"name": "Arctic Liquid Freezer III 240", "type": "СЖО 240mm", "tdp": 250, "height": 240, "noise": 28, "price": 10000, "brand": "Arctic"}, {"name": "ID-COOLING SE-224-XT Basic", "type": "Воздушное", "tdp": 180, "height": 154, "noise": 28, "price": 1800, "brand": "ID-COOLING"}, {"name": "ID-COOLING FROSTFLOW X 240", "type": "СЖО 240mm", "tdp": 220, "height": 240, "noise": 32, "price": 6500, "brand": "ID-COOLING"}, {"name": "Stock Intel Cooler", "type": "Воздушное", "tdp": 65, "height": 50, "noise": 35, "price": 0, "brand": "Intel"}], "case": [{"name": "Corsair 4000D Airflow", "form_factor": "Mid Tower", "motherboard_support": "ATX, Micro-ATX, Mini-ITX", "gpu_max_length": 360, "cooler_max_height": 170, "radiator_support": "360mm", "price": 10000, "brand": "Corsair"}, {"name": "Corsair 5000D Airflow", "form_factor": "Mid Tower", "motherboard_support": "ATX, Micro-ATX, Mini-ITX, E-ATX", "gpu_max_length": 400, "cooler_max_height": 170, "radiator_support": "360mm", "price": 16000, "brand": "Corsair"}, {"name": "NZXT H7 Flow", "form_factor": "Mid Tower", "motherboard_support": "ATX, Micro-ATX, Mini-ITX", "gpu_max_length": 400, "cooler_max_height": 185, "radiator_support": "360mm", "price": 14000, "brand": "NZXT"}, {"name": "NZXT H5 Flow", "form_factor": "Mid Tower", "motherboard_support": "ATX, Micro-ATX, Mini-ITX", "gpu_max_length": 365, "cooler_max_height": 165, "radiator_support": "240mm", "price": 10000, "brand": "NZXT"}, {"name": "Fractal Design Meshify 2", "form_factor": "Mid Tower", "motherboard_support": "ATX, Micro-ATX, Mini-ITX, E-ATX", "gpu_max_length": 467, "cooler_max_height": 185, "radiator_support": "360mm", "price": 15000, "brand": "Fractal Design"}, {"name": "Fractal Design Define 7", "form_factor": "Mid Tower", "motherboard_support": "ATX, Micro-ATX, Mini-ITX, E-ATX", "gpu_max_length": 467, "cooler_max_height": 185, "radiator_support": "360mm", "price": 18000, "brand": "Fractal Design"}, {"name": "be quiet! Pure Base 500DX", "form_factor": "Mid Tower", "motherboard_support": "ATX, Micro-ATX, Mini-ITX", "gpu_max_length": 369, "cooler_max_height": 190, "radiator_support": "360mm", "price": 11000, "brand": "be quiet!"}, {"name": "be quiet! Pure Base 500", "form_factor": "Mid Tower", "motherboard_support": "ATX, Micro-ATX, Mini-ITX", "gpu_max_length": 369, "cooler_max_height": 190, "radiator_support": "240mm", "price": 8000, "brand": "be quiet!"}, {"name": "Lian Li O11 Dynamic EVO", "form_factor": "Mid Tower", "motherboard_support": "ATX, Micro-ATX, Mini-ITX, E-ATX", "gpu_max_length": 420, "cooler_max_height": 167, "radiator_support": "360mm", "price": 20000, "brand": "Lian Li"}, {"name": "Lian Li Lancool III", "form_factor": "Mid Tower", "motherboard_support": "ATX, Micro-ATX, Mini-ITX, E-ATX", "gpu_max_length": 435, "cooler_max_height": 176, "radiator_support": "360mm", "price": 13000, "brand": "Lian Li"}, {"name": "Phanteks Eclipse P400A", "form_factor": "Mid Tower", "motherboard_support": "ATX, Micro-ATX, Mini-ITX", "gpu_max_length": 420, "cooler_max_height": 160, "radiator_support": "360mm", "price": 9000, "brand": "Phanteks"}, {"name": "Phanteks Enthoo Pro 2", "form_factor": "Full Tower", "motherboard_support": "E-ATX, ATX, Micro-ATX, Mini-ITX", "gpu_max_length": 503, "cooler_max_height": 195, "radiator_support": "480mm", "price": 17000, "brand": "Phanteks"}, {"name": "Thermaltake Core P3", "form_factor": "Open Air", "motherboard_support": "ATX, Micro-ATX, Mini-ITX", "gpu_max_length": 450, "cooler_max_height": 180, "radiator_support": "420mm", "price": 12000, "brand": "Thermaltake"}, {"name": "Thermaltake Versa H18", "form_factor": "Micro-ATX", "motherboard_support": "Micro-ATX, Mini-ITX", "gpu_max_length": 350, "cooler_max_height": 155, "radiator_support": "240mm", "price": 4500, "brand": "Thermaltake"}, {"name": "Cooler Master MasterBox NR200", "form_factor": "Mini-ITX", "motherboard_support": "Mini-ITX", "gpu_max_length": 330, "cooler_max_height": 155, "radiator_support": "280mm", "price": 8000, "brand": "Cooler Master"}, {"name": "Cooler Master MasterBox Q300L", "form_factor": "Micro-ATX", "motherboard_support": "Micro-ATX, Mini-ITX", "gpu_max_length": 360, "cooler_max_height": 157, "radiator_support": "240mm", "price": 5000, "brand": "Cooler Master"}, {"name": "Deepcool Matrexx 40", "form_factor": "Micro-ATX", "motherboard_support": "Micro-ATX, Mini-ITX", "gpu_max_length": 320, "cooler_max_height": 138, "radiator_support": "240mm", "price": 3500, "brand": "Deepcool"}, {"name": "Zalman S3", "form_factor": "Mid Tower", "motherboard_support": "ATX, Micro-ATX, Mini-ITX", "gpu_max_length": 330, "cooler_max_height": 160, "radiator_support": "240mm", "price": 3500, "brand": "Zalman"}, {"name": "Aerocool Cylon", "form_factor": "Mid Tower", "motherboard_support": "ATX, Micro-ATX, Mini-ITX", "gpu_max_length": 371, "cooler_max_height": 155, "radiator_support": "240mm", "price": 4000, "brand": "Aerocool"}, {"name": "Deepcool CC560", "form_factor": "Mid Tower", "motherboard_support": "ATX, Micro-ATX, Mini-ITX", "gpu_max_length": 370, "cooler_max_height": 163, "radiator_support": "360mm", "price": 5000, "brand": "Deepcool"}]};
+
+        let currentCategory = 'cpu';
+        let currentSort = 'name';
+        let searchQuery = '';
+
+        const categoryLabels = {
+            cpu: 'Процессор',
+            motherboard: 'Материнская плата',
+            memory: 'Оперативная память',
+            gpu: 'Видеокарта',
+            storage: 'Накопитель',
+            psu: 'Блок питания',
+            cooler: 'Система охлаждения',
+            case: 'Корпус'
+        };
+
+        const specLabels = {
+            cpu: {
+                socket: 'Сокет', cores: 'Ядра', threads: 'Потоки',
+                base_clock: 'Баз. частота', boost_clock: 'Boost', tdp: 'TDP', brand: 'Бренд'
+            },
+            motherboard: {
+                socket: 'Сокет', form_factor: 'Форм-фактор', chipset: 'Чипсет',
+                ram_type: 'Тип RAM', ram_slots: 'Слотов RAM', max_ram: 'Макс. RAM', brand: 'Бренд'
+            },
+            memory: {
+                type: 'Тип', capacity: 'Объём (ГБ)', speed: 'Частота (МГц)',
+                latency: 'Тайминги', brand: 'Бренд'
+            },
+            gpu: {
+                vram: 'VRAM (ГБ)', vram_type: 'Тип VRAM', tdp: 'TDP',
+                interface: 'Интерфейс', length: 'Длина (мм)', brand: 'Бренд'
+            },
+            storage: {
+                type: 'Тип', interface: 'Интерфейс', capacity: 'Объём (ГБ)',
+                read_speed: 'Чтение (МБ/с)', write_speed: 'Запись (МБ/с)', brand: 'Бренд'
+            },
+            psu: {
+                wattage: 'Мощность (Вт)', efficiency: 'Эффективность',
+                modular: 'Модульность', brand: 'Бренд'
+            },
+            cooler: {
+                type: 'Тип', tdp: 'TDP', height: 'Высота (мм)',
+                noise: 'Шум (дБ)', brand: 'Бренд'
+            },
+            case: {
+                form_factor: 'Форм-фактор', motherboard_support: 'Платы',
+                gpu_max_length: 'Макс. GPU (мм)', cooler_max_height: 'Макс. кулер (мм)',
+                radiator_support: 'Радиатор', brand: 'Бренд'
+            }
+        };
+
+        function renderDB() {
+            const grid = document.getElementById('dbGrid');
+            const countEl = document.getElementById('dbCount');
+            if (!grid) return;
+
+            let items = componentsDB[currentCategory] || [];
+
+            // Search filter
+            if (searchQuery) {
+                const q = searchQuery.toLowerCase();
+                items = items.filter(item => item.name.toLowerCase().includes(q) || item.brand.toLowerCase().includes(q));
+            }
+
+            // Sort
+            items = [...items];
+            if (currentSort === 'price_asc') {
+                items.sort((a, b) => a.price - b.price);
+            } else if (currentSort === 'price_desc') {
+                items.sort((a, b) => b.price - a.price);
+            } else {
+                items.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            const labels = specLabels[currentCategory];
+            const specKeys = Object.keys(labels).filter(k => k !== 'brand');
+
+            grid.innerHTML = items.map(item => {
+                const specsHtml = specKeys.map(key => {
+                    const val = item[key];
+                    if (val === undefined || val === null) return '';
+                    return `<div class="db-card-spec">
+                        <span class="db-card-spec-label">${labels[key]}</span>
+                        <span class="db-card-spec-value">${val}</span>
+                    </div>`;
+                }).join('');
+
+                const priceStr = item.price === 0 ? 'В комплекте' : item.price.toLocaleString('ru-RU') + ' ₽';
+
+                return `<div class="db-card animate">
+                    <div class="db-card-header">
+                        <div class="db-card-title">${item.name}</div>
+                        <span class="db-card-brand">${item.brand}</span>
+                    </div>
+                    <div class="db-card-specs">${specsHtml}</div>
+                    <div class="db-card-footer">
+                        <div class="db-card-price">${priceStr}</div>
+                        <span style="font-size:0.8rem;color:var(--text-light)">${categoryLabels[currentCategory]}</span>
+                    </div>
+                </div>`;
+            }).join('');
+
+            if (items.length === 0) {
+                grid.innerHTML = `<div class="db-empty">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <p>Ничего не найдено. Попробуйте изменить запрос.</p>
+                </div>`;
+            }
+
+            countEl.textContent = `Показано ${items.length} из ${componentsDB[currentCategory].length} ${categoryLabels[currentCategory].toLowerCase()}${items.length !== componentsDB[currentCategory].length ? ' (отфильтровано)' : ''}`;
+        }
+
+        // Tab switching
+        document.querySelectorAll('.db-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.db-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentCategory = tab.dataset.category;
+                renderDB();
+            });
+        });
+
+        // Search
+        const searchInput = document.getElementById('dbSearch');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderDB();
+            });
+        }
+
+        // Sort
+        const sortSelect = document.getElementById('sortBy');
+        if (sortSelect) {
+            sortSelect.addEventListener('change', (e) => {
+                currentSort = e.target.value;
+                renderDB();
+            });
+        }
+
+        // Initial render
+        renderDB();
+
+
+        // ========== PC Configurator ==========
+        const build = { cpu: null, motherboard: null, memory: null, gpu: null, storage: null, psu: null, cooler: null, case: null };
+
+        const stepOrder = ['cpu', 'motherboard', 'memory', 'gpu', 'storage', 'psu', 'cooler', 'case'];
+        const stepNames = {
+            cpu: 'Процессор', motherboard: 'Материнская плата', memory: 'ОЗУ',
+            gpu: 'Видеокарта', storage: 'Накопитель', psu: 'БП', cooler: 'Охлаждение', case: 'Корпус'
+        };
+
+        const stepIcons = {
+            cpu: 'CPU', motherboard: 'MB', memory: 'RAM', gpu: 'GPU',
+            storage: 'SSD', psu: 'PSU', cooler: 'CLR', case: 'CASE'
+        };
+
+        // Populate filter options
+        function populateFilters() {
+            const addOpts = (sel, vals) => {
+                const s = document.getElementById(sel);
+                if (!s) return;
+                vals.forEach(v => { if(v) { const o = document.createElement('option'); o.value = v; o.textContent = v; s.appendChild(o); } });
+            };
+
+            addOpts('filter-cpu-socket', [...new Set(componentsDB.cpu.map(i => i.socket))].sort());
+            addOpts('filter-mb-chipset', [...new Set(componentsDB.motherboard.map(i => i.chipset))].sort());
+            addOpts('filter-mb-form', [...new Set(componentsDB.motherboard.map(i => i.form_factor))].sort());
+            addOpts('filter-ram-type', [...new Set(componentsDB.memory.map(i => i.type))].sort());
+            addOpts('filter-ram-cap', [...new Set(componentsDB.memory.map(i => i.capacity))].sort((a,b)=>a-b));
+            addOpts('filter-gpu-vram', [...new Set(componentsDB.gpu.map(i => i.vram))].sort((a,b)=>a-b));
+            addOpts('filter-storage-type', [...new Set(componentsDB.storage.map(i => i.type))].sort());
+            addOpts('filter-storage-cap', [...new Set(componentsDB.storage.map(i => i.capacity))].sort((a,b)=>a-b));
+            addOpts('filter-psu-watt', [...new Set(componentsDB.psu.map(i => i.wattage))].sort((a,b)=>a-b));
+            addOpts('filter-psu-eff', [...new Set(componentsDB.psu.map(i => i.efficiency))].sort());
+            addOpts('filter-cooler-type', [...new Set(componentsDB.cooler.map(i => i.type))].sort());
+            addOpts('filter-case-form', [...new Set(componentsDB.case.map(i => i.form_factor))].sort());
+        }
+
+        // Check compatibility
+        function checkCompatibility(category, item) {
+            const issues = [];
+
+            if (category === 'motherboard' && build.cpu) {
+                if (item.socket !== build.cpu.socket) issues.push(`Сокет платы (${item.socket}) ≠ сокету CPU (${build.cpu.socket})`);
+            }
+            if (category === 'cpu' && build.motherboard) {
+                if (item.socket !== build.motherboard.socket) issues.push(`Сокет CPU (${item.socket}) ≠ сокету платы (${build.motherboard.socket})`);
+            }
+            if (category === 'memory' && build.motherboard) {
+                if (item.type !== build.motherboard.ram_type) issues.push(`Тип памяти (${item.type}) ≠ поддерживаемому (${build.motherboard.ram_type})`);
+                if (item.capacity > build.motherboard.max_ram) issues.push(`Объём (${item.capacity}GB) > макс. (${build.motherboard.max_ram}GB)`);
+            }
+            if (category === 'motherboard' && build.memory) {
+                if (item.ram_type !== build.memory.type) issues.push(`Плата поддерживает ${item.ram_type}, выбрана ${build.memory.type}`);
+            }
+            if (category === 'gpu' && build.case) {
+                if (item.length > build.case.gpu_max_length) issues.push(`Длина GPU (${item.length}мм) > макс. в корпусе (${build.case.gpu_max_length}мм)`);
+            }
+            if (category === 'case' && build.gpu) {
+                if (build.gpu.length > item.gpu_max_length) issues.push(`Корпус вмещает GPU до ${item.gpu_max_length}мм, выбрана ${build.gpu.length}мм`);
+            }
+            if (category === 'cooler' && build.case) {
+                if (item.height > build.case.cooler_max_height) issues.push(`Высота кулера (${item.height}мм) > макс. в корпусе (${build.case.cooler_max_height}мм)`);
+            }
+            if (category === 'case' && build.cooler) {
+                if (build.cooler.height > item.cooler_max_height) issues.push(`Корпус вмещает кулер до ${item.cooler_max_height}мм, выбран ${build.cooler.height}мм`);
+            }
+            if (category === 'motherboard' && build.case) {
+                if (!item.form_factor || !build.case.motherboard_support.includes(item.form_factor)) {
+                    issues.push(`Корпус не поддерживает форм-фактор ${item.form_factor}`);
+                }
+            }
+            if (category === 'case' && build.motherboard) {
+                if (!item.motherboard_support.includes(build.motherboard.form_factor)) {
+                    issues.push(`Корпус не поддерживает ${build.motherboard.form_factor}`);
+                }
+            }
+            if (category === 'psu') {
+                const needed = calculatePowerNeeded();
+                if (item.wattage < needed * 1.2) issues.push(`Мощность ${item.wattage}Вт может быть недостаточна (нужно ~${Math.ceil(needed * 1.2)}Вт)`);
+            }
+
+            return issues;
+        }
+
+        function calculatePowerNeeded() {
+            let total = 0;
+            if (build.cpu) total += build.cpu.tdp || 65;
+            if (build.gpu) total += build.gpu.tdp || 75;
+            if (build.memory) total += 5 * (build.memory.capacity / 8);
+            if (build.storage) total += build.storage.type === 'HDD' ? 10 : 7;
+            if (build.motherboard) total += 50;
+            if (build.cooler) total += build.cooler.type.includes('СЖО') ? 10 : 5;
+            return total;
+        }
+
+        function getAllWarnings() {
+            const warnings = [];
+            const selected = Object.entries(build).filter(([k,v]) => v !== null);
+
+            // Socket check
+            if (build.cpu && build.motherboard && build.cpu.socket !== build.motherboard.socket) {
+                warnings.push({type:'error', text:`Несовместимость сокетов: CPU ${build.cpu.socket} ≠ плата ${build.motherboard.socket}`});
+            }
+            // RAM type
+            if (build.memory && build.motherboard && build.memory.type !== build.motherboard.ram_type) {
+                warnings.push({type:'error', text:`Несовместимость памяти: ${build.memory.type} ≠ ${build.motherboard.ram_type}`});
+            }
+            // GPU length
+            if (build.gpu && build.case && build.gpu.length > build.case.gpu_max_length) {
+                warnings.push({type:'error', text:`GPU ${build.gpu.length}мм не влезает в корпус (макс. ${build.case.gpu_max_length}мм)`});
+            }
+            // Cooler height
+            if (build.cooler && build.case && build.cooler.height > build.case.cooler_max_height) {
+                warnings.push({type:'error', text:`Кулер ${build.cooler.height}мм выше допустимого (макс. ${build.case.cooler_max_height}мм)`});
+            }
+            // Motherboard form factor
+            if (build.motherboard && build.case && !build.case.motherboard_support.includes(build.motherboard.form_factor)) {
+                warnings.push({type:'error', text:`Корпус не поддерживает ${build.motherboard.form_factor}`});
+            }
+            // PSU power
+            if (build.psu) {
+                const needed = calculatePowerNeeded();
+                const ratio = needed / build.psu.wattage;
+                if (ratio > 0.85) warnings.push({type:'error', text:`Блок питания перегружен: ${Math.round(ratio*100)}% от мощности`});
+                else if (ratio > 0.7) warnings.push({type:'warn', text:`Блок питания загружен на ${Math.round(ratio*100)}%, рекомендуется запас`});
+            }
+            // Success
+            if (selected.length >= 6 && warnings.filter(w => w.type === 'error').length === 0) {
+                warnings.push({type:'success', text:'✓ Все выбранные компоненты совместимы!'});
+            }
+            return warnings;
+        }
+
+        // Render items for a step
+        function renderStepItems(category) {
+            const container = document.getElementById('list-' + category);
+            if (!container) return;
+
+            let items = componentsDB[category] || [];
+
+            // Apply filters
+            const brandFilter = document.getElementById('filter-' + category + '-brand');
+            const socketFilter = document.getElementById('filter-cpu-socket');
+            const chipsetFilter = document.getElementById('filter-mb-chipset');
+            const mbFormFilter = document.getElementById('filter-mb-form');
+            const ramTypeFilter = document.getElementById('filter-ram-type');
+            const ramCapFilter = document.getElementById('filter-ram-cap');
+            const vramFilter = document.getElementById('filter-gpu-vram');
+            const storageTypeFilter = document.getElementById('filter-storage-type');
+            const storageCapFilter = document.getElementById('filter-storage-cap');
+            const psuWattFilter = document.getElementById('filter-psu-watt');
+            const psuEffFilter = document.getElementById('filter-psu-eff');
+            const coolerTypeFilter = document.getElementById('filter-cooler-type');
+            const caseFormFilter = document.getElementById('filter-case-form');
+
+            if (category === 'cpu' && brandFilter?.value) items = items.filter(i => i.brand === brandFilter.value);
+            if (category === 'cpu' && socketFilter?.value) items = items.filter(i => i.socket === socketFilter.value);
+            if (category === 'motherboard' && chipsetFilter?.value) items = items.filter(i => i.chipset === chipsetFilter.value);
+            if (category === 'motherboard' && mbFormFilter?.value) items = items.filter(i => i.form_factor === mbFormFilter.value);
+            if (category === 'memory' && ramTypeFilter?.value) items = items.filter(i => i.type === ramTypeFilter.value);
+            if (category === 'memory' && ramCapFilter?.value) items = items.filter(i => i.capacity === parseInt(ramCapFilter.value));
+            if (category === 'gpu' && brandFilter?.value) items = items.filter(i => i.brand === brandFilter.value);
+            if (category === 'gpu' && vramFilter?.value) items = items.filter(i => i.vram === parseInt(vramFilter.value));
+            if (category === 'storage' && storageTypeFilter?.value) items = items.filter(i => i.type === storageTypeFilter.value);
+            if (category === 'storage' && storageCapFilter?.value) items = items.filter(i => i.capacity === parseInt(storageCapFilter.value));
+            if (category === 'psu' && psuWattFilter?.value) items = items.filter(i => i.wattage === parseInt(psuWattFilter.value));
+            if (category === 'psu' && psuEffFilter?.value) items = items.filter(i => i.efficiency === psuEffFilter.value);
+            if (category === 'cooler' && coolerTypeFilter?.value) items = items.filter(i => i.type === coolerTypeFilter.value);
+            if (category === 'case' && caseFormFilter?.value) items = items.filter(i => i.form_factor === caseFormFilter.value);
+
+            container.innerHTML = items.map(item => {
+                const isSelected = build[category] && build[category].name === item.name;
+                const issues = checkCompatibility(category, item);
+                const isDisabled = issues.length > 0 && !isSelected;
+
+                let specs = '';
+                if (category === 'cpu') specs = `${item.socket} · ${item.cores}/${item.threads} ядер · ${item.tdp}Вт`;
+                else if (category === 'motherboard') specs = `${item.socket} · ${item.chipset} · ${item.ram_type} · ${item.form_factor}`;
+                else if (category === 'memory') specs = `${item.type} · ${item.speed}МГц · ${item.latency}`;
+                else if (category === 'gpu') specs = `${item.vram}GB ${item.vram_type} · ${item.tdp}Вт · ${item.length}мм`;
+                else if (category === 'storage') specs = `${item.interface} · ${item.read_speed}МБ/с чтение`;
+                else if (category === 'psu') specs = `${item.wattage}Вт · ${item.efficiency} · ${item.modular}`;
+                else if (category === 'cooler') specs = `${item.type} · TDP ${item.tdp}Вт · ${item.height}мм`;
+                else if (category === 'case') specs = `${item.form_factor} · GPU до ${item.gpu_max_length}мм`;
+
+                const priceStr = item.price === 0 ? 'В комплекте' : item.price.toLocaleString('ru-RU') + ' ₽';
+
+                return `<div class="config-item ${isSelected ? 'selected' : ''} ${isDisabled ? 'disabled' : ''}" data-name="${item.name}" title="${isDisabled ? issues.join('; ') : item.name}">
+                    <div class="config-item-radio"></div>
+                    <div class="config-item-info">
+                        <div class="config-item-name">${item.name}</div>
+                        <div class="config-item-specs">${specs}</div>
+                    </div>
+                    <div class="config-item-price">${priceStr}</div>
+                </div>`;
+            }).join('');
+
+            // Add click handlers
+            container.querySelectorAll('.config-item:not(.disabled)').forEach(el => {
+                el.addEventListener('click', () => selectItem(category, el.dataset.name));
+            });
+        }
+
+        function selectItem(category, name) {
+            const item = componentsDB[category].find(i => i.name === name);
+            if (!item) return;
+
+            if (build[category] && build[category].name === name) {
+                build[category] = null; // deselect
+            } else {
+                build[category] = item;
+            }
+
+            updateUI();
+        }
+
+        function updateUI() {
+            // Update step statuses
+            stepOrder.forEach(cat => {
+                const step = document.querySelector(`.config-step[data-step="${cat}"]`);
+                const status = document.getElementById('status-' + cat);
+                if (build[cat]) {
+                    step.classList.add('selected');
+                    status.textContent = build[cat].price === 0 ? 'В комплекте' : build[cat].price.toLocaleString('ru-RU') + ' ₽';
+                } else {
+                    step.classList.remove('selected');
+                    status.textContent = 'Не выбрано';
+                }
+                renderStepItems(cat);
+            });
+
+            // Update build list
+            const buildList = document.getElementById('buildList');
+            const selectedItems = stepOrder.filter(cat => build[cat] !== null);
+
+            if (selectedItems.length === 0) {
+                buildList.innerHTML = '<div class="config-build-empty">Выберите комплектующие, чтобы увидеть сборку</div>';
+            } else {
+                buildList.innerHTML = selectedItems.map(cat => {
+                    const item = build[cat];
+                    const priceStr = item.price === 0 ? 'В комплекте' : item.price.toLocaleString('ru-RU') + ' ₽';
+                    let spec = '';
+                    if (cat === 'cpu') spec = item.socket;
+                    else if (cat === 'motherboard') spec = `${item.chipset} · ${item.form_factor}`;
+                    else if (cat === 'memory') spec = `${item.capacity}GB ${item.type}`;
+                    else if (cat === 'gpu') spec = `${item.vram}GB ${item.brand}`;
+                    else if (cat === 'storage') spec = `${item.capacity}GB ${item.type}`;
+                    else if (cat === 'psu') spec = `${item.wattage}Вт`;
+                    else if (cat === 'cooler') spec = item.type;
+                    else if (cat === 'case') spec = item.form_factor;
+
+                    return `<div class="config-build-item">
+                        <div class="config-build-item-icon">${stepIcons[cat]}</div>
+                        <div class="config-build-item-info">
+                            <div class="config-build-item-name">${item.name}</div>
+                            <div class="config-build-item-spec">${spec}</div>
+                        </div>
+                        <div class="config-build-item-price">${priceStr}</div>
+                        <button class="config-build-item-remove" data-cat="${cat}" title="Удалить">✕</button>
+                    </div>`;
+                }).join('');
+
+                buildList.querySelectorAll('.config-build-item-remove').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        build[btn.dataset.cat] = null;
+                        updateUI();
+                    });
+                });
+            }
+
+            // Update total
+            const total = selectedItems.reduce((sum, cat) => sum + (build[cat].price || 0), 0);
+            document.getElementById('totalPrice').textContent = total.toLocaleString('ru-RU') + ' ₽';
+
+            // Update warnings
+            const warnings = getAllWarnings();
+            const warnContainer = document.getElementById('configWarnings');
+            if (warnings.length === 0) {
+                warnContainer.innerHTML = '';
+            } else {
+                warnContainer.innerHTML = warnings.map(w => 
+                    `<div class="config-warning ${w.type}">${w.text}</div>`
+                ).join('');
+            }
+
+            // Update power info
+            const powerInfo = document.getElementById('powerInfo');
+            if (build.psu) {
+                const needed = calculatePowerNeeded();
+                const percent = Math.min((needed / build.psu.wattage) * 100, 100);
+                let barClass = 'safe';
+                if (percent > 70) barClass = 'warn';
+                if (percent > 85) barClass = 'danger';
+
+                powerInfo.innerHTML = `
+                    <div class="config-power-text">
+                        <span>Нагрузка БП</span>
+                        <span>${Math.round(percent)}%</span>
+                    </div>
+                    <div class="config-power-bar">
+                        <div class="config-power-bar-fill ${barClass}" style="width:${percent}%"></div>
+                    </div>
+                    <div style="font-size:0.75rem;color:var(--text-light);margin-top:0.25rem">
+                        Расчётная мощность: ~${needed}Вт / ${build.psu.wattage}Вт
+                    </div>
+                `;
+            } else {
+                powerInfo.innerHTML = '';
+            }
+        }
+
+        // Step header click to toggle
+        document.querySelectorAll('.config-step-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const step = header.closest('.config-step');
+                const wasOpen = step.classList.contains('open');
+                document.querySelectorAll('.config-step').forEach(s => s.classList.remove('open'));
+                if (!wasOpen) step.classList.add('open');
+            });
+        });
+
+        // Filter change handlers
+        document.querySelectorAll('.config-filters select').forEach(sel => {
+            sel.addEventListener('change', () => {
+                const step = sel.closest('.config-step');
+                const cat = step.dataset.step;
+                renderStepItems(cat);
+            });
+        });
+
+        // Reset button
+        document.getElementById('btnResetBuild').addEventListener('click', () => {
+            stepOrder.forEach(cat => build[cat] = null);
+            document.querySelectorAll('.config-step').forEach(s => s.classList.remove('open'));
+            updateUI();
+        });
+
+        // Open first step by default
+        document.querySelector('.config-step[data-step="cpu"]').classList.add('open');
+
+        populateFilters();
+        updateUI();
+
+        // ========== Intersection Observer for animations ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ========== Mobile menu toggle ==========
+        function toggleMenu() {
+            const nav = document.querySelector('.nav-links');
+            if (nav.classList.contains('mobile-open')) {
+                nav.classList.remove('mobile-open');
+            } else {
+                nav.classList.add('mobile-open');
+            }
+        }
+
+        // Close mobile menu when clicking outside or on a link
+        document.addEventListener('click', function(e) {
+            const nav = document.querySelector('.nav-links');
+            const btn = document.querySelector('.mobile-menu-btn');
+            if (nav.classList.contains('mobile-open') && 
+                !nav.contains(e.target) && 
+                !btn.contains(e.target)) {
+                nav.classList.remove('mobile-open');
+            }
+        });
+
+        // Close mobile menu on scroll
+        let lastScrollY = window.scrollY;
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.nav-links');
+            if (nav.classList.contains('mobile-open') && Math.abs(window.scrollY - lastScrollY) > 10) {
+                nav.classList.remove('mobile-open');
+            }
+            lastScrollY = window.scrollY;
+        });
+
+        // ========== Smooth scroll for anchor links ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile menu if open
+                    const nav = document.querySelector('.nav-links');
+                    nav.classList.remove('mobile-open');
+                }
+            });
+        });
+
+        // ========== Animate bars on scroll ==========
+        const barObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bars = entry.target.querySelectorAll('.bar-fill');
+                    bars.forEach(bar => {
+                        const width = bar.style.width;
+                        bar.style.width = '0%';
+                        setTimeout(() => { bar.style.width = width; }, 100);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const barChart = document.querySelector('.bar-chart');
+        if (barChart) {
+            barObserver.observe(barChart.parentElement);
+        }
+
+        // ========== Active nav link on scroll ==========
+        const sections = document.querySelectorAll('section[id]');
+        const navItems = document.querySelectorAll('.nav-links a[href^="#"]');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
